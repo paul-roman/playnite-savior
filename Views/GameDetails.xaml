@@ -22,7 +22,6 @@
                                     <Setter Property="HorizontalAlignment" Value="Left"/>
                                     <Setter Property="Visibility" Value="Visible"/>
                                     <Setter Property="Opacity" Value="1"/>
-                                    <Style.Triggers/>
                                 </Style>
                             </Border.Style>
                         </Border>
@@ -33,7 +32,6 @@
                                     <Setter Property="Width" Value="{Binding ActualWidth, ElementName=GDBMediaBorder}"/>
                                     <Setter Property="Visibility" Value="Visible"/>
                                     <Setter Property="Opacity" Value="0.8"/>
-                                    <Style.Triggers/>
                                 </Style>
                             </Border.Style>
                             <Border.Background>
@@ -355,7 +353,6 @@
                                                 <TextBlock FontFamily="Lato" FontSize="18" FontWeight="SemiBold" Foreground="LightGray" Text="{PluginSettings Plugin=HowLongToBeat, Path=CompletionistFormat}"/>
                                             </StackPanel>
                                         </StackPanel>
-                                        <!--<StackPanel Margin="0,30,0,0" Orientation="Vertical"><StackPanel HorizontalAlignment="Left" Margin="0,0,0,0" Orientation="Vertical" VerticalAlignment="Top"><StackPanel Margin="0,25,0,0" Tag="{PluginSettings Plugin=HowLongToBeat, Path=HasData}" x:Name="HLTB"><StackPanel.Style><Style><Setter Property="Control.Visibility" Value="Visible"/><Style.Triggers><DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="{x:Null}"><Setter Property="Control.Visibility" Value="Collapsed"/></DataTrigger><DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="False"><Setter Property="Control.Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></StackPanel.Style><StackPanel Margin="0,0,0,0" Orientation="Vertical" VerticalAlignment="Center"><StackPanel Margin="0,0,0,0" Orientation="Horizontal"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="Lato" FontSize="20" FontWeight="SemiBold" Foreground="#BFEAD3CF" Text="{DynamicResource LOCHowLongToBeatMainStory}"/><Rectangle Fill="#BFEAD3CF" Height="20" Margin="10,0,10,0" VerticalAlignment="Stretch" Width="1"/></StackPanel><TextBlock FontFamily="Segoe UI Light" FontSize="18" Foreground="GhostWhite" Margin="0,0,0,0" Text="{PluginSettings Plugin=HowLongToBeat, Path=MainStoryFormat}"/></StackPanel><StackPanel Margin="0,8,0,0" Orientation="Horizontal"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="Lato" FontSize="20" FontWeight="SemiBold" Foreground="#BFEAD3CF" Text="{DynamicResource LOCHowLongToBeatMainExtra}"/><Rectangle Fill="#BFEAD3CF" Height="20" Margin="10,0,10,0" VerticalAlignment="Stretch" Width="1"/></StackPanel><TextBlock FontFamily="Segoe UI Light" FontSize="18" Foreground="GhostWhite" Margin="0,0,0,0" Text="{PluginSettings Plugin=HowLongToBeat, Path=MainExtraFormat}"/></StackPanel><StackPanel Margin="0,8,0,0" Orientation="Horizontal"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="Lato" FontSize="20" FontWeight="SemiBold" Foreground="#BFEAD3CF" Text="{DynamicResource LOCHowLongToBeatCompletionist}"/><Rectangle Fill="#BFEAD3CF" Height="20" Margin="10,0,10,0" VerticalAlignment="Stretch" Width="1"/></StackPanel><TextBlock FontFamily="Segoe UI Light" FontSize="18" Foreground="GhostWhite" Margin="0,0,0,0" Text="{PluginSettings Plugin=HowLongToBeat, Path=CompletionistFormat}"/></StackPanel></StackPanel></StackPanel></StackPanel></StackPanel>-->
                                         <Grid Height="250" HorizontalAlignment="Center" Margin="0,40,0,0" VerticalAlignment="Center" Width="900">
                                             <ScrollViewerEx FocusVisualStyle="{x:Null}" ScrollViewer.VerticalScrollBarVisibility="Hidden" x:Name="PART_ScrollHtmlDescription">
                                                 <HtmlTextView FocusVisualStyle="{x:Null}" HtmlFontFamily="Lato" HtmlFontSize="18" HtmlForeground="{DynamicResource TextColor}" LinkForeground="{DynamicResource GlyphColor}" x:Name="PART_HtmlDescription"/>
@@ -513,7 +510,6 @@
                             <TextBlock.Style>
                                 <Style BasedOn="{StaticResource TextBlockBaseStyle}" TargetType="TextBlock">
                                     <Setter Property="Visibility" Value="Collapsed"/>
-                                    <Style.Triggers/>
                                 </Style>
                             </TextBlock.Style>
                         </TextBlock>
@@ -531,7 +527,6 @@
                             <TextBlock.Style>
                                 <Style BasedOn="{StaticResource TextBlockBaseStyle}" TargetType="TextBlock">
                                     <Setter Property="Visibility" Value="Collapsed"/>
-                                    <Style.Triggers/>
                                 </Style>
                             </TextBlock.Style>
                         </TextBlock>

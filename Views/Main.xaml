@@ -7,38 +7,10 @@
                         <Grid Grid.RowSpan="3" VerticalAlignment="Center" Width="{Binding ActualWidth, ElementName=PART_ViewHost}" x:Name="MainGrid">
                             <Grid.Style>
                                 <Style>
-                                    <Setter Property="ItemsControl.Opacity" Value="0"/>
-                                    <Setter Property="ItemsControl.Visibility" Value="Collapsed"/>
+                                    <Setter Property="ItemsControl.Opacity" Value="0.99"/>
+                                    <Setter Property="ItemsControl.Visibility" Value="Visible"/>
                                     <Setter Property="ItemsControl.Margin" Value="0,0,0,0"/>
                                     <Style.Triggers>
-                                        <MultiDataTrigger>
-                                            <MultiDataTrigger.Conditions>
-                                                <Condition Binding="{Binding ElementName=ChangeViewButton, Path=IsChecked}" Value="True"/>
-                                            </MultiDataTrigger.Conditions>
-                                            <Setter Property="ItemsControl.Opacity" Value="0.99"/>
-                                            <Setter Property="ItemsControl.Visibility" Value="Visible"/>
-                                        </MultiDataTrigger>
-                                        <MultiDataTrigger>
-                                            <MultiDataTrigger.Conditions>
-                                                <Condition Binding="{Binding ElementName=ChangeViewButton, Path=IsChecked}" Value="False"/>
-                                            </MultiDataTrigger.Conditions>
-                                            <Setter Property="ItemsControl.Opacity" Value="0.99"/>
-                                            <Setter Property="ItemsControl.Visibility" Value="Visible"/>
-                                        </MultiDataTrigger>
-                                        <MultiDataTrigger>
-                                            <MultiDataTrigger.Conditions>
-                                                <Condition Binding="{Binding ElementName=SwitchLayoutButton, Path=IsChecked}" Value="True"/>
-                                                <Condition Binding="{Binding ElementName=ChangeViewButton, Path=IsChecked}" Value="False"/>
-                                            </MultiDataTrigger.Conditions>
-                                            <Setter Property="ItemsControl.Visibility" Value="Visible"/>
-                                        </MultiDataTrigger>
-                                        <MultiDataTrigger>
-                                            <MultiDataTrigger.Conditions>
-                                                <Condition Binding="{Binding ElementName=SwitchLayoutButton, Path=IsChecked}" Value="True"/>
-                                                <Condition Binding="{Binding ElementName=ChangeViewButton, Path=IsChecked}" Value="True"/>
-                                            </MultiDataTrigger.Conditions>
-                                            <Setter Property="ItemsControl.Visibility" Value="Visible"/>
-                                        </MultiDataTrigger>
                                         <MultiDataTrigger>
                                             <MultiDataTrigger.Conditions>
                                                 <Condition Binding="{Binding ElementName=SwitchLayoutButton, Path=Visibility}" Value="Visible"/>
@@ -488,7 +460,6 @@
                                             <Setter Property="Stretch" Value="UniformToFill"/>
                                             <Setter Property="HorizontalAlignment" Value="Center"/>
                                             <Setter Property="VerticalAlignment" Value="Top"/>
-                                            <Style.Triggers/>
                                         </Style>
                                     </FadeImage.Style>
                                 </FadeImage>
@@ -567,7 +538,6 @@
                                     <StackPanel.Style>
                                         <Style>
                                             <Setter Property="ItemsControl.Margin" Value="0,0,0,0"/>
-                                            <Style.Triggers/>
                                         </Style>
                                     </StackPanel.Style>
                                     <ContentControl MaxHeight="225" Visibility="Collapsed" Width="500" x:Name="ExtraMetadataLoader_LogoLoaderControl"/>
@@ -821,14 +791,12 @@
                                         <Border.Style>
                                             <Style TargetType="Border">
                                                 <Setter Property="Visibility" Value="Visible"/>
-                                                <Style.Triggers/>
                                             </Style>
                                         </Border.Style>
                                         <VirtualizingStackPanel VirtualizationMode="Recycling" Width="Auto">
                                             <VirtualizingStackPanel.Style>
                                                 <Style>
                                                     <Setter Property="ItemsControl.MaxHeight" Value="480"/>
-                                                    <Style.Triggers/>
                                                 </Style>
                                             </VirtualizingStackPanel.Style>
                                             <ListBoxEx Background="#00000000" BorderThickness="0" FocusVisualStyle="{x:Null}" KeyboardNavigation.DirectionalNavigation="Once" ScrollViewer.HorizontalScrollBarVisibility="Hidden" ScrollViewer.VerticalScrollBarVisibility="Hidden" VirtualizingPanel.IsVirtualizing="True" VirtualizingStackPanel.VirtualizationMode="Recycling" x:Name="PART_ListGameItems">
@@ -956,7 +924,6 @@
                                 <Grid.Style>
                                     <Style>
                                         <Setter Property="ItemsControl.Opacity" Value="1"/>
-                                        <Style.Triggers/>
                                     </Style>
                                 </Grid.Style>
                                 <Grid.ColumnDefinitions>
@@ -1020,7 +987,6 @@
                             <TextBlock.Style>
                                 <Style BasedOn="{StaticResource TextBlockBaseStyle}" TargetType="TextBlock">
                                     <Setter Property="Visibility" Value="Collapsed"/>
-                                    <Style.Triggers/>
                                 </Style>
                             </TextBlock.Style>
                         </TextBlock>
@@ -1038,7 +1004,6 @@
                             <TextBlock.Style>
                                 <Style BasedOn="{StaticResource TextBlockBaseStyle}" TargetType="TextBlock">
                                     <Setter Property="Visibility" Value="Collapsed"/>
-                                    <Style.Triggers/>
                                 </Style>
                             </TextBlock.Style>
                         </TextBlock>

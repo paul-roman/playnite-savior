@@ -37,8 +37,6 @@
     <DataTemplate x:Key="MainMenuHeaderTemplate">
         <StackPanel HorizontalAlignment="Left" Margin="20,30" Orientation="Horizontal">
             <TextBlock FontSize="24" Margin="0" Style="{DynamicResource TextBlockBaseStyle}" Text=""/>
-            <!--            <Image Source="{ThemeFile 'Images/RENAME.png'}" Height="30"
-                   RenderOptions.BitmapScalingMode="Fant" />-->
         </StackPanel>
     </DataTemplate>
     <DataTemplate x:Key="MainMenuSettingsButtonTemplate">

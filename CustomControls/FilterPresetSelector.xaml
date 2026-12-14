@@ -15,7 +15,6 @@
 								<Setter Property="ItemsControl.Width" Value="150"/>
 								<Setter Property="ItemsControl.Height" Value="60"/>
 								<Setter Property="ItemsControl.Opacity" Value="0.8"/>
-								<Style.Triggers/>
 							</Style>
 						</Grid.Style>
 						<Border BorderBrush="#7000" BorderThickness="1" CornerRadius="10" Margin="3,3,3,3" Opacity="0.6" Visibility="Collapsed" x:Name="Shadow">
@@ -152,7 +151,6 @@
 									<StackPanel.Style>
 										<Style>
 											<Setter Property="ItemsControl.MaxWidth" Value="1760"/>
-											<Style.Triggers/>
 										</Style>
 									</StackPanel.Style>
 								</StackPanel>

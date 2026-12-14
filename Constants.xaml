@@ -10,7 +10,6 @@
     <Color x:Key="BorderBright">#dbbda1</Color>
     <Color x:Key="Background">#171717</Color>
     <Color x:Key="SubBackground">#16171b</Color>
-    <Color x:Key="StoreBackground">#1b1c20</Color>
     <Color x:Key="SelectionLightColor">#BFEAD3CF</Color>
     <Color x:Key="OverlayColor">#BB000000</Color>
     <Color x:Key="ControlBackgroundColor">#222328</Color>
@@ -25,7 +24,6 @@
     <SolidColorBrush Color="{DynamicResource ControlBackgroundColor}" x:Key="ControlBackgroundBrush"/>
     <SolidColorBrush Color="{DynamicResource ControlBackgroundColorLight}" x:Key="ControlBackgroundLightBrush"/>
     <SolidColorBrush Color="{DynamicResource ControlBackgroundColorDark}" x:Key="ControlBackgroundDarkBrush"/>
-    <SolidColorBrush Color="{DynamicResource ControlBackgroundColor}" Opacity="0.4" x:Key="FilterBackgroundBrush"/>
     <SolidColorBrush Color="{DynamicResource SelectionLightColor}" x:Key="SelectionLightBrush"/>
     <SolidColorBrush Color="{DynamicResource OverlayColor}" x:Key="OverlayBrush"/>
     <SolidColorBrush Color="{DynamicResource ControlBackgroundColorDark}" x:Key="CheckBoxCheckMarkBkBrush"/>
@@ -42,20 +40,12 @@
         <Setter Property="FontFamily" Value="Segoe UI"/>
         <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
     </Style>
-    <Style TargetType="TextBlock" x:Key="TextBlockBaseStyleSC">
-        <Setter Property="FontSize" Value="{DynamicResource FontSize}"/>
-        <Setter Property="FontFamily" Value="Segoe UI"/>
-        <Setter Property="FontWeight" Value="SemiBold"/>
-        <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
-        <Setter Property="Typography.Capitals" Value="Unicase"/>
-    </Style>
     <Style TargetType="TextBlock" x:Key="ButtonTextBlockBaseStyle">
         <Setter Property="FontSize" Value="{DynamicResource FontSize}"/>
         <Setter Property="FontFamily" Value="Lato"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
         <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
     </Style>
-    <BlurEffect KernelType="Gaussian" Radius="50" RenderingBias="Performance" x:Key="DefaultBlur"/>
     <SolidColorBrush Color="{DynamicResource SubBackground}" x:Key="MainBackgourndBrush"/>
     <SolidColorBrush Color="{DynamicResource Background}" x:Key="BottomBarBackgroundBrush"/>
     <SolidColorBrush Color="{DynamicResource Background}" x:Key="GameDetailsBackgroundBrush"/>
@@ -84,84 +74,6 @@
         <GradientStop Color="#171717" Offset="0"/>
         <GradientStop Color="#848884" Offset="1"/>
     </LinearGradientBrush>
-    <LinearGradientBrush EndPoint="0.9,0" Opacity="1" StartPoint="0,1" x:Key="SSCompactBrush">
-        <GradientStop Color="#00000000" Offset="0"/>
-        <GradientStop Color="White" Offset="1"/>
-    </LinearGradientBrush>
-    <LinearGradientBrush x:Key="StaticFlashMenu">
-        <GradientStop Color="#00000000 " Offset="0"/>
-        <GradientStop Color="#40ffffff" Offset="1"/>
-    </LinearGradientBrush>
-    <LinearGradientBrush EndPoint="0.5,0" Opacity="0.8" StartPoint="0,0" x:Key="MainScreenOverlay">
-        <GradientStop Color="#00000000" Offset="1"/>
-        <GradientStop Color="#D9000000" Offset="0"/>
-    </LinearGradientBrush>
-    <LinearGradientBrush EndPoint="0.4,0" Opacity="1" StartPoint="0,0" x:Key="GDMainScreenOverlay">
-        <GradientStop Color="#00000000" Offset="1"/>
-        <GradientStop Color="#D9000000" Offset="0"/>
-    </LinearGradientBrush>
-    <LinearGradientBrush EndPoint="0,1" Opacity="1" StartPoint="0,0" x:Key="GDDescriptionOverlay">
-        <GradientStop Color="#00000000" Offset="0"/>
-        <GradientStop Color="#D9000000" Offset="1"/>
-    </LinearGradientBrush>
-    <LinearGradientBrush EndPoint="1,0" Opacity="0.5" StartPoint="0,0.5" x:Key="TrailerMainScreenOverlay">
-        <GradientStop Color="#00000000" Offset="0.5"/>
-        <GradientStop Color="#FF000000" Offset="0"/>
-    </LinearGradientBrush>
-    <LinearGradientBrush EndPoint="0,0.5" Opacity="0.25" StartPoint="0,1" x:Key="MainScreenBorderOverlay">
-        <GradientStop Color="#00000000" Offset="1"/>
-        <GradientStop Color="#FF000000" Offset="0"/>
-    </LinearGradientBrush>
-    <LinearGradientBrush EndPoint="0,0.75" Opacity="0.8" StartPoint="0,1" x:Key="HorizontalBorderOverlay">
-        <GradientStop Color="#00000000" Offset="1"/>
-        <GradientStop Color="#FF000000" Offset="0"/>
-    </LinearGradientBrush>
-    <LinearGradientBrush EndPoint="0,0.55" Opacity="1" StartPoint="0,1" x:Key="GDScreenBorderOverlay">
-        <GradientStop Color="#00000000" Offset="1"/>
-        <GradientStop Color="#D9000000" Offset="0"/>
-    </LinearGradientBrush>
-    <LinearGradientBrush EndPoint="0,0.5" StartPoint="0.5,1" x:Key="GameDetailsOverlay">
-        <GradientStop Color="#00000000" Offset="1"/>
-        <GradientStop Color="#D9000000" Offset="0"/>
-    </LinearGradientBrush>
-    <!-- CoverBorder -->
-    <Style TargetType="Border" x:Key="AnimatedCoverBrush">
-        <Setter Property="BorderBrush">
-            <Setter.Value>
-                <LinearGradientBrush>
-                    <GradientStop Color="{DynamicResource BorderDark}" Offset="0"/>
-                    <GradientStop Color="{DynamicResource BorderLight}" Offset="0.80"/>
-                    <GradientStop Color="{DynamicResource BorderBright}" Offset="1"/>
-                    <LinearGradientBrush.RelativeTransform>
-                        <RotateTransform CenterX="0.5" CenterY="0.5"/>
-                    </LinearGradientBrush.RelativeTransform>
-                </LinearGradientBrush>
-            </Setter.Value>
-        </Setter>
-        <Style.Triggers>
-            <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="True">
-                <DataTrigger.EnterActions>
-                    <BeginStoryboard Name="StartCoverBrush">
-                        <Storyboard>
-                            <ThicknessAnimationUsingKeyFrames BeginTime="00:00:00" Storyboard.TargetProperty="Margin">
-                                <SplineThicknessKeyFrame KeyTime="00:00:00" Value="0"/>
-                            </ThicknessAnimationUsingKeyFrames>
-                            <DoubleAnimation BeginTime="0:0:0.1" Duration="0:0:0.3" From="0" Storyboard.TargetProperty="Opacity" To="1"/>
-                            <DoubleAnimation Duration="00:00:4" From="0" RepeatBehavior="10x" Storyboard.TargetProperty="(Border.BorderBrush).(Brush.RelativeTransform).(RotateTransform.Angle)" To="359"/>
-                        </Storyboard>
-                    </BeginStoryboard>
-                </DataTrigger.EnterActions>
-                <DataTrigger.ExitActions>
-                    <BeginStoryboard>
-                        <Storyboard>
-                            <DoubleAnimation Duration="0:0:0" From="1" Storyboard.TargetProperty="Opacity" To="0"/>
-                        </Storyboard>
-                    </BeginStoryboard>
-                    <StopStoryboard BeginStoryboardName="StartCoverBrush"/>
-                </DataTrigger.ExitActions>
-            </DataTrigger>
-        </Style.Triggers>
-    </Style>
     <Style TargetType="Border" x:Key="AnimatedBorderBrush">
         <Setter Property="BorderBrush">
             <Setter.Value>
