@@ -1,0 +1,47 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+
+concurrency: build
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Read version from theme.yaml
+        id: version
+        run: |
+          version=$(grep -E '^Version:' theme.yaml | tr -d '\r' | awk '{print $2}')
+          if git ls-remote --exit-code --tags origin "refs/tags/v$version" > /dev/null; then
+            echo "Release v$version already exists: no new release."
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Build .pthm package
+        id: package
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          file="Savior_$VERSION.pthm"
+          zip -r -X "$RUNNER_TEMP/$file" . -x '.*' '*/.*' 'AGENTS.md' 'CLAUDE.md' 'README.md'
+          echo "path=$RUNNER_TEMP/$file" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Savior_${{ steps.version.outputs.version }}
+          path: ${{ steps.package.outputs.path }}
+
+      - name: Create GitHub release
+        if: steps.version.outputs.exists != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: gh release create "v$VERSION" "${{ steps.package.outputs.path }}" --target "$GITHUB_SHA" --title "Savior v$VERSION" --generate-notes
