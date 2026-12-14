@@ -221,7 +221,7 @@
                                             </Style>
                                         </StackPanel.Style>
                                         <!-- Series, as a discreet line above the release year. Hidden when the game has none. -->
-                                        <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+                                        <StackPanel Margin="0,10,0,22" Orientation="Horizontal">
                                             <StackPanel.Style>
                                                 <Style TargetType="StackPanel">
                                                     <Style.Triggers>
@@ -557,7 +557,8 @@
                                                 </Rectangle.Style>
                                             </Rectangle>
                                             <ScrollViewerEx CustomScrollAmount="42" FocusVisualStyle="{x:Null}" Focusable="True" Height="340" Margin="15,0,0,0" ScrollViewer.VerticalScrollBarVisibility="Hidden" x:Name="PART_ScrollHtmlDescription">
-                                                <HtmlTextView FocusVisualStyle="{x:Null}" HtmlFontFamily="Lato" Margin="0,15,0,60" HtmlFontSize="18" HtmlForeground="{DynamicResource TextColor}" LinkForeground="{DynamicResource GlyphColor}" x:Name="PART_HtmlDescription"/>
+                                                <!-- Arrow keys stop at the ScrollViewerEx and never enter the text. Otherwise WPF focuses the text block and scrolls to the part nearest to the button, the bottom. -->
+                                                <HtmlTextView FocusVisualStyle="{x:Null}" HtmlFontFamily="Lato" KeyboardNavigation.DirectionalNavigation="None" KeyboardNavigation.TabNavigation="None" Margin="0,15,0,60" HtmlFontSize="18" HtmlForeground="{DynamicResource TextColor}" LinkForeground="{DynamicResource GlyphColor}" x:Name="PART_HtmlDescription"/>
                                             </ScrollViewerEx>
                                             <!-- Short fades at the top (15 px) and bottom (60 px). The text has the same margins, so its first and last lines are fully readable at each end of the scroll. -->
                                             <Grid.OpacityMask>
