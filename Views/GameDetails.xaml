@@ -557,8 +557,12 @@
                                                 </Rectangle.Style>
                                             </Rectangle>
                                             <ScrollViewerEx CustomScrollAmount="42" FocusVisualStyle="{x:Null}" Focusable="True" Height="340" Margin="15,0,0,0" ScrollViewer.VerticalScrollBarVisibility="Hidden" x:Name="PART_ScrollHtmlDescription">
-                                                <!-- Arrow keys stop at the ScrollViewerEx and never enter the text. Otherwise WPF focuses the text block and scrolls to the part nearest to the button, the bottom. -->
-                                                <HtmlTextView FocusVisualStyle="{x:Null}" HtmlFontFamily="Lato" KeyboardNavigation.DirectionalNavigation="None" KeyboardNavigation.TabNavigation="None" Margin="0,15,0,60" HtmlFontSize="18" HtmlForeground="{DynamicResource TextColor}" LinkForeground="{DynamicResource GlyphColor}" x:Name="PART_HtmlDescription"/>
+                                                <!-- A 1 px focus target at the top of the text. The text itself takes no focus from the arrow keys: otherwise WPF focuses it
+                                                     and scrolls to its part nearest to the button, the bottom. With this target, the description opens at its top, and Up/Down scroll it. -->
+                                                <StackPanel>
+                                                    <Border Background="Transparent" FocusVisualStyle="{x:Null}" Focusable="True" Height="1" x:Name="GDDescriptionTop"/>
+                                                    <HtmlTextView FocusVisualStyle="{x:Null}" HtmlFontFamily="Lato" KeyboardNavigation.DirectionalNavigation="None" KeyboardNavigation.TabNavigation="None" Margin="0,14,0,60" HtmlFontSize="18" HtmlForeground="{DynamicResource TextColor}" LinkForeground="{DynamicResource GlyphColor}" x:Name="PART_HtmlDescription"/>
+                                                </StackPanel>
                                             </ScrollViewerEx>
                                             <!-- Short fades at the top (15 px) and bottom (60 px). The text has the same margins, so its first and last lines are fully readable at each end of the scroll. -->
                                             <Grid.OpacityMask>
