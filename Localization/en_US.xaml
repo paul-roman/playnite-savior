@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:sys="clr-namespace:System;assembly=mscorlib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Genre names shown on the game details page. A key per genre name as the metadata source writes it (see the triggers in Views/GameDetails.xaml). Playnite loads this file, then the file of its current language. -->
+    <sys:String x:Key="LOCSaviorGenreAction">Action</sys:String>
+    <sys:String x:Key="LOCSaviorGenreAdventure">Adventure</sys:String>
+    <sys:String x:Key="LOCSaviorGenreArcade">Arcade</sys:String>
+    <sys:String x:Key="LOCSaviorGenreCardBoardGame">Card &amp; Board Game</sys:String>
+    <sys:String x:Key="LOCSaviorGenreFighting">Fighting</sys:String>
+    <sys:String x:Key="LOCSaviorGenreFreeToPlay">Free-to-play</sys:String>
+    <sys:String x:Key="LOCSaviorGenreHackAndSlashBeatEmUp">Hack and slash/Beat 'em up</sys:String>
+    <sys:String x:Key="LOCSaviorGenreIndie">Indie</sys:String>
+    <sys:String x:Key="LOCSaviorGenreMOBA">MOBA</sys:String>
+    <sys:String x:Key="LOCSaviorGenreMusic">Music</sys:String>
+    <sys:String x:Key="LOCSaviorGenrePlatform">Platform</sys:String>
+    <sys:String x:Key="LOCSaviorGenrePointAndClick">Point-and-click</sys:String>
+    <sys:String x:Key="LOCSaviorGenrePuzzle">Puzzle</sys:String>
+    <sys:String x:Key="LOCSaviorGenreQuizTrivia">Quiz/Trivia</sys:String>
+    <sys:String x:Key="LOCSaviorGenreRacing">Racing</sys:String>
+    <sys:String x:Key="LOCSaviorGenreRealTimeStrategyRTS">Real Time Strategy (RTS)</sys:String>
+    <sys:String x:Key="LOCSaviorGenreRolePlayingRPG">Role-playing (RPG)</sys:String>
+    <sys:String x:Key="LOCSaviorGenreShooter">Shooter</sys:String>
+    <sys:String x:Key="LOCSaviorGenreSimulator">Simulator</sys:String>
+    <sys:String x:Key="LOCSaviorGenreSport">Sport</sys:String>
+    <sys:String x:Key="LOCSaviorGenreStrategy">Strategy</sys:String>
+    <sys:String x:Key="LOCSaviorGenreTactical">Tactical</sys:String>
+    <sys:String x:Key="LOCSaviorGenreTurnBasedStrategyTBS">Turn-based strategy (TBS)</sys:String>
+    <sys:String x:Key="LOCSaviorGenreVisualNovel">Visual Novel</sys:String>
+</ResourceDictionary>

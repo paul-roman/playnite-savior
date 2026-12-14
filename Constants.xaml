@@ -11,7 +11,7 @@
     <Color x:Key="BorderBright">#dbbda1</Color>
     <Color x:Key="Background">#171717</Color>
     <Color x:Key="SubBackground">#16171b</Color>
-    <Color x:Key="SelectionLightColor">#BFEAD3CF</Color>
+    <Color x:Key="SelectionLightColor">#BFFFFFFF</Color>
     <Color x:Key="OverlayColor">#BB000000</Color>
     <Color x:Key="ControlBackgroundColor">#222328</Color>
     <Color x:Key="ControlBackgroundColorLight">#e0e0e0</Color>

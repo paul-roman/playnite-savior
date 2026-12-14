@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:sys="clr-namespace:System;assembly=mscorlib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Noms des genres sur la page de détails d'un jeu. Une clé par nom de genre, tel que la source de métadonnées l'écrit. -->
+    <sys:String x:Key="LOCSaviorGenreAction">Action</sys:String>
+    <sys:String x:Key="LOCSaviorGenreAdventure">Aventure</sys:String>
+    <sys:String x:Key="LOCSaviorGenreArcade">Arcade</sys:String>
+    <sys:String x:Key="LOCSaviorGenreCardBoardGame">Jeu de cartes et de plateau</sys:String>
+    <sys:String x:Key="LOCSaviorGenreFighting">Combat</sys:String>
+    <sys:String x:Key="LOCSaviorGenreFreeToPlay">Free-to-play</sys:String>
+    <sys:String x:Key="LOCSaviorGenreHackAndSlashBeatEmUp">Beat 'em all</sys:String>
+    <sys:String x:Key="LOCSaviorGenreIndie">Indépendant</sys:String>
+    <sys:String x:Key="LOCSaviorGenreMOBA">MOBA</sys:String>
+    <sys:String x:Key="LOCSaviorGenreMusic">Musique</sys:String>
+    <sys:String x:Key="LOCSaviorGenrePlatform">Plateforme</sys:String>
+    <sys:String x:Key="LOCSaviorGenrePointAndClick">Point-and-click</sys:String>
+    <sys:String x:Key="LOCSaviorGenrePuzzle">Réflexion</sys:String>
+    <sys:String x:Key="LOCSaviorGenreQuizTrivia">Quiz</sys:String>
+    <sys:String x:Key="LOCSaviorGenreRacing">Course</sys:String>
+    <sys:String x:Key="LOCSaviorGenreRealTimeStrategyRTS">Stratégie en temps réel</sys:String>
+    <sys:String x:Key="LOCSaviorGenreRolePlayingRPG">Jeu de rôle</sys:String>
+    <sys:String x:Key="LOCSaviorGenreShooter">Tir</sys:String>
+    <sys:String x:Key="LOCSaviorGenreSimulator">Simulation</sys:String>
+    <sys:String x:Key="LOCSaviorGenreSport">Sport</sys:String>
+    <sys:String x:Key="LOCSaviorGenreStrategy">Stratégie</sys:String>
+    <sys:String x:Key="LOCSaviorGenreTactical">Tactique</sys:String>
+    <sys:String x:Key="LOCSaviorGenreTurnBasedStrategyTBS">Stratégie au tour par tour</sys:String>
+    <sys:String x:Key="LOCSaviorGenreVisualNovel">Visual novel</sys:String>
+</ResourceDictionary>

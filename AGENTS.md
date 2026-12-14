@@ -31,3 +31,9 @@ Use `ThemeFile` and `ThemeFileBinding` only inside a `ControlTemplate` or `DataT
 ## Playnite paths
 
 To build a path to Playnite user data, use `{x:Static playnite:PlaynitePaths.ConfigRootPath}` (`xmlns:playnite="clr-namespace:Playnite;assembly=Playnite"`). Never hardcode a user folder.
+
+## Localization
+
+Playnite loads `Localization/en_US.xaml` from the theme, then the file of its current language (for example `fr_FR.xaml`). It does not load these files as theme files.
+
+The game details page translates genre names with `LOCSaviorGenre*` keys. To translate a new genre, add its key to every file in `Localization/` and add a `DataTrigger` on its exact name in the genre template of `Views/GameDetails.xaml`. A genre without a trigger keeps its name.
