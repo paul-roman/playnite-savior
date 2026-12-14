@@ -542,34 +542,19 @@
                                             <Rectangle Fill="White" HorizontalAlignment="Right" Width="1"/>
                                         </Grid>
                                         <!-- The play button is at the bottom right, so the description uses the space down to the bottom of the screen.
-                                             Press Left from the button to focus the description, Up/Down to scroll it, Right to go back to the button. -->
-                                        <Grid HorizontalAlignment="Center" Margin="-15,40,0,0" VerticalAlignment="Center" Width="915">
-                                            <Rectangle Fill="{DynamicResource GlyphBrush}" HorizontalAlignment="Left" Margin="0" RadiusX="1.5" RadiusY="1.5" Width="3">
-                                                <Rectangle.Style>
-                                                    <Style TargetType="Rectangle">
-                                                        <Setter Property="Visibility" Value="Hidden"/>
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding ElementName=PART_ScrollHtmlDescription, Path=IsKeyboardFocusWithin}" Value="True">
-                                                                <Setter Property="Visibility" Value="Visible"/>
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </Rectangle.Style>
-                                            </Rectangle>
-                                            <ScrollViewerEx CustomScrollAmount="42" FocusVisualStyle="{x:Null}" Focusable="True" Height="340" Margin="15,0,0,0" ScrollViewer.VerticalScrollBarVisibility="Hidden" x:Name="PART_ScrollHtmlDescription">
-                                                <!-- A 1 px focus target at the top of the text. The text itself takes no focus from the arrow keys: otherwise WPF focuses it
-                                                     and scrolls to its part nearest to the button, the bottom. With this target, the description opens at its top, and Up/Down scroll it. -->
-                                                <StackPanel>
-                                                    <Border Background="Transparent" FocusVisualStyle="{x:Null}" Focusable="True" Height="1" x:Name="GDDescriptionTop"/>
-                                                    <HtmlTextView FocusVisualStyle="{x:Null}" HtmlFontFamily="Lato" KeyboardNavigation.DirectionalNavigation="None" KeyboardNavigation.TabNavigation="None" Margin="0,14,0,60" HtmlFontSize="18" HtmlForeground="{DynamicResource TextColor}" LinkForeground="{DynamicResource GlyphColor}" x:Name="PART_HtmlDescription"/>
-                                                </StackPanel>
+                                             The description has a fixed height and takes no focus: the arrow keys go to the buttons only.
+                                             Text that does not fit fades out at the bottom. -->
+                                        <Grid HorizontalAlignment="Left" Margin="0,15,0,0" VerticalAlignment="Center" Width="900">
+                                            <ScrollViewerEx Focusable="False" Height="365" ScrollViewer.VerticalScrollBarVisibility="Hidden" x:Name="PART_ScrollHtmlDescription">
+                                                <!-- Playnite makes the text focusable when it is not empty. This keeps the arrow keys out of it. -->
+                                                <HtmlTextView FocusVisualStyle="{x:Null}" HtmlFontFamily="Lato" KeyboardNavigation.DirectionalNavigation="None" KeyboardNavigation.TabNavigation="None" Margin="0,15,0,60" HtmlFontSize="18" HtmlForeground="{DynamicResource TextColor}" LinkForeground="{DynamicResource GlyphColor}" x:Name="PART_HtmlDescription"/>
                                             </ScrollViewerEx>
-                                            <!-- Short fades at the top (15 px) and bottom (60 px). The text has the same margins, so its first and last lines are fully readable at each end of the scroll. -->
+                                            <!-- Short fades at the top (15 px) and bottom (60 px), with the same margins on the text. -->
                                             <Grid.OpacityMask>
                                                 <LinearGradientBrush EndPoint="0,1" StartPoint="0,0">
                                                     <GradientStop Color="#00000000" Offset="0"/>
-                                                    <GradientStop Color="#FF000000" Offset="0.044"/>
-                                                    <GradientStop Color="#FF000000" Offset="0.824"/>
+                                                    <GradientStop Color="#FF000000" Offset="0.041"/>
+                                                    <GradientStop Color="#FF000000" Offset="0.836"/>
                                                     <GradientStop Color="#00000000" Offset="1"/>
                                                 </LinearGradientBrush>
                                             </Grid.OpacityMask>
