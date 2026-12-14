@@ -1,4 +1,4 @@
-<ResourceDictionary mc:Ignorable="d" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:pconv="clr-namespace:Playnite.Converters;assembly=Playnite" xmlns:playnite="clr-namespace:Playnite;assembly=Playnite" xmlns:sys="clr-namespace:System;assembly=mscorlib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<ResourceDictionary mc:Ignorable="d" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:playnite="clr-namespace:Playnite;assembly=Playnite" xmlns:sys="clr-namespace:System;assembly=mscorlib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <sys:Boolean x:Key="UseAbsoluteExtraMetadataPath">true</sys:Boolean>
     <!-- Playnite user data folder: %AppData%\Playnite, or the Playnite folder in portable mode. ExtraMetadataLoader stores logos and videos in its ExtraMetadata subfolder. -->
     <x:Static Member="playnite:PlaynitePaths.ConfigRootPath" x:Key="ExtraMetadataPath"/>
@@ -41,11 +41,9 @@
         <Setter Property="FontFamily" Value="Segoe UI"/>
         <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
     </Style>
-    <!-- Converts the theme folder to "<theme folder>\Fonts\#Lato", then to a FontFamily, if the file Fonts\#Lato exists. Setters cannot use ThemeFileBinding. Defined in each file that needs it: a StaticResource cannot reach another theme file while Playnite validates the theme. -->
-    <pconv:GenericTypeConverter StringFormat="{}{0}\Fonts\#Lato" TestAsFilePath="True" x:Key="LatoFontPathConverter"/>
     <Style TargetType="TextBlock" x:Key="ButtonTextBlockBaseStyle">
         <Setter Property="FontSize" Value="{DynamicResource FontSize}"/>
-        <Setter Property="FontFamily" Value="{Binding DirectoryPath, Source={x:Static playnite:ThemeManager.CurrentTheme}, Converter={StaticResource LatoFontPathConverter}, FallbackValue=Lato}"/>
+        <Setter Property="FontFamily" Value="Lato"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
         <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
     </Style>

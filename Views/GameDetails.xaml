@@ -178,7 +178,7 @@
                             </StackPanel.Style>
                             <StackPanel Grid.Row="0" Height="Auto" HorizontalAlignment="Left" Margin="-2,0,0,0" x:Name="GDStack">
                                 <StackPanel>
-                                    <TextBlock FontFamily="{ThemeFileBinding Source=Lato, PathFormat='Fonts/#Lato', FallbackValue=Lato}" FontSize="46" FontWeight="SemiBold" Foreground="White" MaxHeight="150" Text="{Binding DisplayName, NotifyOnTargetUpdated=True}" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" VerticalAlignment="Center" x:Name="GameTitle">
+                                    <TextBlock FontFamily="Lato" FontSize="46" FontWeight="SemiBold" Foreground="White" MaxHeight="150" Text="{Binding DisplayName, NotifyOnTargetUpdated=True}" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" VerticalAlignment="Center" x:Name="GameTitle">
                                         <TextBlock.Style>
                                             <Style>
                                                 <Setter Property="ItemsControl.Opacity" Value="0"/>
@@ -226,9 +226,9 @@
                                                     <TextBlock FontSize="20" Margin="3,-2,3,0" MaxHeight="30" Style="{DynamicResource TextBlockBaseStyleAlt}" Text="{Binding ReleaseYear}" TextAlignment="Center"/>
                                                 </StackPanel>
                                             </Border>
-                                            <TextBlock FontFamily="{ThemeFileBinding Source=Lato, PathFormat='Fonts/#Lato', FallbackValue=Lato}" FontSize="19" Foreground="LightGray" Style="{DynamicResource TextBlockBaseStyleAlt}" Text="{Binding Developers[0], Converter={StaticResource ListToStringConverter}}" VerticalAlignment="Center"/>
+                                            <TextBlock FontFamily="Lato" FontSize="19" Foreground="LightGray" Style="{DynamicResource TextBlockBaseStyleAlt}" Text="{Binding Developers[0], Converter={StaticResource ListToStringConverter}}" VerticalAlignment="Center"/>
                                             <Rectangle Fill="LightGray" Height="18" Margin="10,0,10,0" VerticalAlignment="Stretch" Width="1"/>
-                                            <TextBlock FontFamily="{ThemeFileBinding Source=Lato, PathFormat='Fonts/#Lato', FallbackValue=Lato}" FontSize="19" Foreground="LightGray" Style="{DynamicResource TextBlockBaseStyleAlt}" Text="{Binding Publishers[0], Converter={StaticResource ListToStringConverter}}" VerticalAlignment="Center"/>
+                                            <TextBlock FontFamily="Lato" FontSize="19" Foreground="LightGray" Style="{DynamicResource TextBlockBaseStyleAlt}" Text="{Binding Publishers[0], Converter={StaticResource ListToStringConverter}}" VerticalAlignment="Center"/>
                                             <Rectangle Fill="LightGray" Height="18" Margin="10,0,10,0" VerticalAlignment="Stretch" Width="1"/>
                                             <ItemsControlEx IsEnabled="False" IsTabStop="False" ItemsSource="{Binding Features}" Margin="0,0,0,0">
                                                 <ItemsControlEx.ItemsPanel>
@@ -269,7 +269,7 @@
                                         <StackPanel Margin="0,30,0,0" Orientation="Horizontal">
                                             <StackPanel Margin="0,0,30,0">
                                                 <TextBlock FontFamily="Segoe UI Light" FontSize="16" Foreground="#BFEAD3CF" Margin="0,0,0,10" Text="{DynamicResource LOCTimePlayed}"/>
-                                                <TextBlock FontFamily="{ThemeFileBinding Source=Lato, PathFormat='Fonts/#Lato', FallbackValue=Lato}" FontSize="18" FontWeight="SemiBold" Foreground="LightGray" Text="{Binding Playtime, Converter={StaticResource PlayTimeToStringConverter}}"/>
+                                                <TextBlock FontFamily="Lato" FontSize="18" FontWeight="SemiBold" Foreground="LightGray" Text="{Binding Playtime, Converter={StaticResource PlayTimeToStringConverter}}"/>
                                             </StackPanel>
                                             <StackPanel Margin="0,0,30,0">
                                                 <StackPanel.Style>
@@ -283,7 +283,7 @@
                                                     </Style>
                                                 </StackPanel.Style>
                                                 <TextBlock FontFamily="Segoe UI Light" FontSize="16" Foreground="#BFEAD3CF" Margin="0,0,0,10" Text="{DynamicResource LOCGameLastActivityTitle}"/>
-                                                <TextBlock FontFamily="{ThemeFileBinding Source=Lato, PathFormat='Fonts/#Lato', FallbackValue=Lato}" FontSize="18" FontWeight="SemiBold" Foreground="LightGray" Text="{Binding LastActivity, Converter={StaticResource DateTimeToLastPlayedConverter}}"/>
+                                                <TextBlock FontFamily="Lato" FontSize="18" FontWeight="SemiBold" Foreground="LightGray" Text="{Binding LastActivity, Converter={StaticResource DateTimeToLastPlayedConverter}}"/>
                                             </StackPanel>
                                             <StackPanel>
                                                 <StackPanel.Style>
@@ -297,7 +297,7 @@
                                                     </Style>
                                                 </StackPanel.Style>
                                                 <TextBlock FontFamily="Segoe UI Light" FontSize="16" Foreground="#BFEAD3CF" Margin="0,0,0,10" Text="{DynamicResource LOCInstallSizeLabel}"/>
-                                                <TextBlock FontFamily="{ThemeFileBinding Source=Lato, PathFormat='Fonts/#Lato', FallbackValue=Lato}" FontSize="18" FontWeight="SemiBold" Foreground="LightGray" Text="{Binding InstallSize, Converter={StaticResource NullableUlongBytesSizeToStringConverter}}"/>
+                                                <TextBlock FontFamily="Lato" FontSize="18" FontWeight="SemiBold" Foreground="LightGray" Text="{Binding InstallSize, Converter={StaticResource NullableUlongBytesSizeToStringConverter}}"/>
                                             </StackPanel>
                                             <!--Success Story-->
                                             <StackPanel Margin="30,0,0,0" Tag="{PluginSettings Plugin=SuccessStory, Path=HasData}" VerticalAlignment="Bottom">
@@ -311,17 +311,17 @@
                                                         </Style.Triggers>
                                                     </Style>
                                                 </StackPanel.Style>
-                                                <Label Content="Achievement Progress" FontFamily="{ThemeFileBinding Source=Lato, PathFormat='Fonts/#Lato', FallbackValue=Lato}" FontSize="16" Foreground="#b3b7b9" Margin="0,-3,5,10"/>
+                                                <Label Content="Achievement Progress" FontFamily="Lato" FontSize="16" Foreground="#b3b7b9" Margin="0,-3,5,10"/>
                                                 <StackPanel>
                                                     <ProgressBar Background="#4d4d4d" FontSize="20" Foreground="White" Height="5" HorizontalAlignment="Left" Margin="5,0,0,0" Maximum="{PluginSettings Plugin=SuccessStory, Path=Total, FallbackValue=0}" Value="{PluginSettings Plugin=SuccessStory, Path=Unlocked, FallbackValue=0}" Width="220" x:Name="ProgressBar"/>
                                                     <DockPanel Margin="3,5,5,5" MinWidth="40">
-                                                        <TextBlock FontFamily="{ThemeFileBinding Source=Lato, PathFormat='Fonts/#Lato', FallbackValue=Lato}" FontSize="15" Foreground="#c3c7ca" Text=" You've unlocked   "/>
-                                                        <TextBlock FontFamily="{ThemeFileBinding Source=Lato, PathFormat='Fonts/#Lato', FallbackValue=Lato}" FontSize="15" FontWeight="Bold" Foreground="#c3c7ca" Text="{PluginSettings Plugin=SuccessStory, Path=Unlocked, FallbackValue='-'}"/>
-                                                        <TextBlock FontFamily="{ThemeFileBinding Source=Lato, PathFormat='Fonts/#Lato', FallbackValue=Lato}" FontSize="15" FontWeight="Bold" Foreground="#c3c7ca" Text=" / "/>
-                                                        <TextBlock FontFamily="{ThemeFileBinding Source=Lato, PathFormat='Fonts/#Lato', FallbackValue=Lato}" FontSize="15" FontWeight="Bold" Foreground="#c3c7ca" Text="{PluginSettings Plugin=SuccessStory, Path=Total, FallbackValue='-'}"/>
-                                                        <TextBlock FontFamily="{ThemeFileBinding Source=Lato, PathFormat='Fonts/#Lato', FallbackValue=Lato}" FontSize="14" Foreground="#c3c7ca" Text="   ("/>
-                                                        <TextBlock FontFamily="{ThemeFileBinding Source=Lato, PathFormat='Fonts/#Lato', FallbackValue=Lato}" FontSize="14" Foreground="#c3c7ca" HorizontalAlignment="Right" Text="{PluginSettings Plugin=SuccessStory, Path=Percent, FallbackValue='-', StringFormat='{}{0}%'}"/>
-                                                        <TextBlock FontFamily="{ThemeFileBinding Source=Lato, PathFormat='Fonts/#Lato', FallbackValue=Lato}" FontSize="14" Foreground="#c3c7ca" Text=")"/>
+                                                        <TextBlock FontFamily="Lato" FontSize="15" Foreground="#c3c7ca" Text=" You've unlocked   "/>
+                                                        <TextBlock FontFamily="Lato" FontSize="15" FontWeight="Bold" Foreground="#c3c7ca" Text="{PluginSettings Plugin=SuccessStory, Path=Unlocked, FallbackValue='-'}"/>
+                                                        <TextBlock FontFamily="Lato" FontSize="15" FontWeight="Bold" Foreground="#c3c7ca" Text=" / "/>
+                                                        <TextBlock FontFamily="Lato" FontSize="15" FontWeight="Bold" Foreground="#c3c7ca" Text="{PluginSettings Plugin=SuccessStory, Path=Total, FallbackValue='-'}"/>
+                                                        <TextBlock FontFamily="Lato" FontSize="14" Foreground="#c3c7ca" Text="   ("/>
+                                                        <TextBlock FontFamily="Lato" FontSize="14" Foreground="#c3c7ca" HorizontalAlignment="Right" Text="{PluginSettings Plugin=SuccessStory, Path=Percent, FallbackValue='-', StringFormat='{}{0}%'}"/>
+                                                        <TextBlock FontFamily="Lato" FontSize="14" Foreground="#c3c7ca" Text=")"/>
                                                     </DockPanel>
                                                 </StackPanel>
                                             </StackPanel>
@@ -342,15 +342,15 @@
                                             </StackPanel.Style>
                                             <StackPanel Margin="0,0,30,0">
                                                 <TextBlock FontFamily="Segoe UI Light" FontSize="16" Foreground="#BFEAD3CF" Margin="0,0,0,10" Text="{DynamicResource LOCHowLongToBeatMainStory}"/>
-                                                <TextBlock FontFamily="{ThemeFileBinding Source=Lato, PathFormat='Fonts/#Lato', FallbackValue=Lato}" FontSize="18" FontWeight="SemiBold" Foreground="LightGray" Text="{PluginSettings Plugin=HowLongToBeat, Path=MainStoryFormat}"/>
+                                                <TextBlock FontFamily="Lato" FontSize="18" FontWeight="SemiBold" Foreground="LightGray" Text="{PluginSettings Plugin=HowLongToBeat, Path=MainStoryFormat}"/>
                                             </StackPanel>
                                             <StackPanel Margin="0,0,30,0">
                                                 <TextBlock FontFamily="Segoe UI Light" FontSize="16" Foreground="#BFEAD3CF" Margin="0,0,0,10" Text="{DynamicResource LOCHowLongToBeatMainExtra}"/>
-                                                <TextBlock FontFamily="{ThemeFileBinding Source=Lato, PathFormat='Fonts/#Lato', FallbackValue=Lato}" FontSize="18" FontWeight="SemiBold" Foreground="LightGray" Text="{PluginSettings Plugin=HowLongToBeat, Path=MainExtraFormat}"/>
+                                                <TextBlock FontFamily="Lato" FontSize="18" FontWeight="SemiBold" Foreground="LightGray" Text="{PluginSettings Plugin=HowLongToBeat, Path=MainExtraFormat}"/>
                                             </StackPanel>
                                             <StackPanel>
                                                 <TextBlock FontFamily="Segoe UI Light" FontSize="16" Foreground="#BFEAD3CF" Margin="0,0,0,10" Text="{DynamicResource LOCHowLongToBeatCompletionist}"/>
-                                                <TextBlock FontFamily="{ThemeFileBinding Source=Lato, PathFormat='Fonts/#Lato', FallbackValue=Lato}" FontSize="18" FontWeight="SemiBold" Foreground="LightGray" Text="{PluginSettings Plugin=HowLongToBeat, Path=CompletionistFormat}"/>
+                                                <TextBlock FontFamily="Lato" FontSize="18" FontWeight="SemiBold" Foreground="LightGray" Text="{PluginSettings Plugin=HowLongToBeat, Path=CompletionistFormat}"/>
                                             </StackPanel>
                                         </StackPanel>
                                         <Grid Height="250" HorizontalAlignment="Center" Margin="0,40,0,0" VerticalAlignment="Center" Width="900">
@@ -496,7 +496,7 @@
                             </StackPanel>
                         </StackPanel>
                         <!-- Triggers -->
-                        <TextBlock FontFamily="{ThemeFileBinding Source=Lato, PathFormat='Fonts/#Lato', FallbackValue=Lato}" FontSize="26" Foreground="#00000000" HorizontalAlignment="Right" Margin="0,0,42,0" Text="{Binding Game.Id, NotifyOnTargetUpdated=True}" VerticalAlignment="Bottom" x:Name="GDLogoTrigger">
+                        <TextBlock FontFamily="Lato" FontSize="26" Foreground="#00000000" HorizontalAlignment="Right" Margin="0,0,42,0" Text="{Binding Game.Id, NotifyOnTargetUpdated=True}" VerticalAlignment="Bottom" x:Name="GDLogoTrigger">
                             <TextBlock.Triggers>
                                 <EventTrigger RoutedEvent="Binding.TargetUpdated">
                                     <BeginStoryboard>
@@ -513,7 +513,7 @@
                                 </Style>
                             </TextBlock.Style>
                         </TextBlock>
-                        <TextBlock FontFamily="{ThemeFileBinding Source=Lato, PathFormat='Fonts/#Lato', FallbackValue=Lato}" FontSize="26" Foreground="#00000000" HorizontalAlignment="Right" Margin="0,0,42,0" Text="{Binding Game.Id, NotifyOnTargetUpdated=True}" VerticalAlignment="Bottom" x:Name="GDId">
+                        <TextBlock FontFamily="Lato" FontSize="26" Foreground="#00000000" HorizontalAlignment="Right" Margin="0,0,42,0" Text="{Binding Game.Id, NotifyOnTargetUpdated=True}" VerticalAlignment="Bottom" x:Name="GDId">
                             <TextBlock.Triggers>
                                 <EventTrigger RoutedEvent="Binding.TargetUpdated">
                                     <BeginStoryboard>

@@ -12,6 +12,10 @@ Savior is based on a theme by **Ryan Guest**. The original theme is no longer av
 2. Open the file. Playnite asks to install the theme.
 3. In the Playnite settings, select **Savior** as the fullscreen theme.
 
+## Requirements
+
+The theme uses the [Lato](https://www.latofonts.com) font. Install Lato on Windows, with its Semibold weight (Lato 2.0), or Windows shows another font.
+
 ## Recommended extensions
 
 The theme works without these extensions, but some parts stay empty:
@@ -29,5 +33,3 @@ Each push to `main` builds the theme package. When the `Version` field in `theme
 ## License
 
 The theme is released under the [MIT License](LICENSE).
-
-The theme includes the [Lato](https://www.latofonts.com) font by Łukasz Dziedzic, under the SIL Open Font License 1.1 ([Fonts/OFL.txt](Fonts/OFL.txt)).
