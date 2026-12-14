@@ -220,34 +220,45 @@
                                                 </Style.Triggers>
                                             </Style>
                                         </StackPanel.Style>
+                                        <!-- Series, as a discreet line above the release year. Hidden when the game has none. -->
+                                        <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+                                            <StackPanel.Style>
+                                                <Style TargetType="StackPanel">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding ElementName=GDSeriesText, Path=Text}" Value="">
+                                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding ElementName=GDSeriesText, Path=Text}" Value="{x:Null}">
+                                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </StackPanel.Style>
+                                            <TextBlock FontFamily="Lato" FontSize="16" Foreground="#99FFFFFF" Text="{DynamicResource LOCSeriesLabel}" VerticalAlignment="Center"/>
+                                            <TextBlock FontFamily="Lato" FontSize="16" Foreground="#99FFFFFF" Margin="8,0,8,0" Text="·" VerticalAlignment="Center"/>
+                                            <TextBlock FontFamily="Lato" FontSize="16" Foreground="#D9FFFFFF" Text="{Binding Series, Converter={StaticResource ListToStringConverter}}" VerticalAlignment="Center" x:Name="GDSeriesText"/>
+                                        </StackPanel>
                                         <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
                                             <Border BorderBrush="{DynamicResource SelectionLightBrush}" BorderThickness="2" CornerRadius="5" Margin="0,0,10,0" MaxHeight="30">
                                                 <StackPanel>
                                                     <TextBlock FontSize="20" Margin="3,-2,3,0" MaxHeight="30" Style="{DynamicResource TextBlockBaseStyleAlt}" Text="{Binding ReleaseYear}" TextAlignment="Center"/>
                                                 </StackPanel>
                                             </Border>
-                                            <!-- Critic score, colored by Playnite's own rating (positive, mixed, negative). Hidden when the game has no critic score. -->
-                                            <Border CornerRadius="5" Margin="0,0,10,0" MaxHeight="30" MinWidth="40">
+                                            <!-- Critic score, in the same pale frame as the release year. Hidden when the game has no critic score. -->
+                                            <Border BorderBrush="{DynamicResource SelectionLightBrush}" BorderThickness="2" CornerRadius="5" Margin="0,0,10,0" MaxHeight="30">
                                                 <Border.Style>
                                                     <Style TargetType="Border">
-                                                        <Setter Property="Background" Value="#888780"/>
                                                         <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding CriticScoreRating}" Value="Positive">
-                                                                <Setter Property="Background" Value="#66CC33"/>
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding CriticScoreRating}" Value="Mixed">
-                                                                <Setter Property="Background" Value="#FFCC33"/>
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding CriticScoreRating}" Value="Negative">
-                                                                <Setter Property="Background" Value="#FF4D4D"/>
-                                                            </DataTrigger>
                                                             <DataTrigger Binding="{Binding CriticScore}" Value="{x:Null}">
                                                                 <Setter Property="Visibility" Value="Collapsed"/>
                                                             </DataTrigger>
                                                         </Style.Triggers>
                                                     </Style>
                                                 </Border.Style>
-                                                <TextBlock FontFamily="Lato" FontSize="20" FontWeight="Bold" Foreground="#1A1A1A" Margin="6,0,6,0" Text="{Binding CriticScore}" TextAlignment="Center" VerticalAlignment="Center"/>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="14" Foreground="{DynamicResource TextBrush}" Margin="6,0,4,0" Text="&#xE734;" VerticalAlignment="Center"/>
+                                                    <TextBlock FontSize="20" Margin="0,-2,5,0" MaxHeight="30" Style="{DynamicResource TextBlockBaseStyleAlt}" Text="{Binding CriticScore}" VerticalAlignment="Center"/>
+                                                </StackPanel>
                                             </Border>
                                             <TextBlock FontFamily="Lato" FontSize="19" Foreground="LightGray" Style="{DynamicResource TextBlockBaseStyleAlt}" Text="{Binding Developers[0], Converter={StaticResource ListToStringConverter}}" VerticalAlignment="Center"/>
                                             <Rectangle Fill="LightGray" Height="18" Margin="10,0,10,0" VerticalAlignment="Stretch" Width="1"/>
@@ -289,7 +300,7 @@
                                                 </ItemsControl.ItemTemplate>
                                             </ItemsControl>
                                             <!-- Completion status, hidden when the game has none -->
-                                            <Border Background="{DynamicResource SelectionLightBrush}" CornerRadius="12" Margin="8,0,0,0" VerticalAlignment="Center">
+                                            <Border BorderBrush="{DynamicResource SelectionLightBrush}" BorderThickness="1" CornerRadius="13" Margin="4,0,0,0" VerticalAlignment="Center">
                                                 <Border.Style>
                                                     <Style TargetType="Border">
                                                         <Style.Triggers>
@@ -299,10 +310,13 @@
                                                         </Style.Triggers>
                                                     </Style>
                                                 </Border.Style>
-                                                <TextBlock FontFamily="Lato" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextBrushDark}" Margin="10,3,10,4" Text="{Binding CompletionStatus.Name}"/>
+                                                <StackPanel Margin="10,3,12,5" Orientation="Horizontal">
+                                                    <Ellipse Fill="{DynamicResource TextBrush}" Height="6" Margin="0,2,8,0" VerticalAlignment="Center" Width="6"/>
+                                                    <TextBlock FontSize="16" Style="{DynamicResource TextBlockBaseStyleAlt}" Text="{Binding CompletionStatus.Name}" VerticalAlignment="Center"/>
+                                                </StackPanel>
                                             </Border>
                                             <!-- Favorite heart (Segoe MDL2 Assets HeartFill) -->
-                                            <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="20" Foreground="#ED93B1" Margin="12,0,0,0" Text="&#xEB52;" VerticalAlignment="Center">
+                                            <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="20" Foreground="{DynamicResource TextBrush}" Margin="12,0,0,0" Text="&#xEB52;" VerticalAlignment="Center">
                                                 <TextBlock.Style>
                                                     <Style TargetType="TextBlock">
                                                         <Setter Property="Visibility" Value="Collapsed"/>
@@ -314,23 +328,6 @@
                                                     </Style>
                                                 </TextBlock.Style>
                                             </TextBlock>
-                                            <!-- Series, hidden when the game has none -->
-                                            <StackPanel Margin="16,0,0,0" Orientation="Horizontal" VerticalAlignment="Center">
-                                                <StackPanel.Style>
-                                                    <Style TargetType="StackPanel">
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding ElementName=GDSeriesText, Path=Text}" Value="">
-                                                                <Setter Property="Visibility" Value="Collapsed"/>
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding ElementName=GDSeriesText, Path=Text}" Value="{x:Null}">
-                                                                <Setter Property="Visibility" Value="Collapsed"/>
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </StackPanel.Style>
-                                                <TextBlock FontFamily="Segoe UI Light" FontSize="16" Foreground="#BFEAD3CF" Margin="0,0,6,0" Text="{DynamicResource LOCSeriesLabel}" VerticalAlignment="Center"/>
-                                                <TextBlock FontFamily="Lato" FontSize="16" FontWeight="SemiBold" Foreground="LightGray" Text="{Binding Series, Converter={StaticResource ListToStringConverter}}" VerticalAlignment="Center" x:Name="GDSeriesText"/>
-                                            </StackPanel>
                                         </StackPanel>
                                         <StackPanel Margin="0,30,0,0" Orientation="Horizontal">
                                             <StackPanel Margin="0,0,30,0">
@@ -392,7 +389,7 @@
                                                 </StackPanel>
                                             </StackPanel>
                                         </StackPanel>
-                                        <StackPanel Margin="0,30,0,0" Orientation="Horizontal" Tag="{PluginSettings Plugin=HowLongToBeat, Path=HasData}">
+                                        <StackPanel HorizontalAlignment="Left" Margin="0,30,0,0" Orientation="Horizontal" Tag="{PluginSettings Plugin=HowLongToBeat, Path=HasData}" x:Name="GDHltbTimes">
                                             <StackPanel.Style>
                                                 <Style>
                                                     <Setter Property="Control.Visibility" Value="Visible"/>
@@ -419,10 +416,11 @@
                                                 <TextBlock FontFamily="Lato" FontSize="18" FontWeight="SemiBold" Foreground="LightGray" Text="{PluginSettings Plugin=HowLongToBeat, Path=CompletionistFormat}"/>
                                             </StackPanel>
                                         </StackPanel>
-                                        <!-- HowLongToBeat progress bar: the plugin's own control compares the play time with the three times. Hidden without HowLongToBeat data. -->
-                                        <ContentControl Height="30" HorizontalAlignment="Left" Margin="0,12,0,0" Tag="{PluginSettings Plugin=HowLongToBeat, Path=HasData}" Width="420" x:Name="HowLongToBeat_PluginProgressBar">
-                                            <ContentControl.Style>
-                                                <Style TargetType="ContentControl">
+                                        <!-- HowLongToBeat progress: the play time as a thin white line, on the scale of the completionist time,
+                                             with a marker for each of the three times. Hidden without HowLongToBeat data. -->
+                                        <Grid Height="8" HorizontalAlignment="Left" Margin="0,14,0,0" Tag="{PluginSettings Plugin=HowLongToBeat, Path=HasData}" Width="{Binding ElementName=GDHltbTimes, Path=ActualWidth}">
+                                            <Grid.Style>
+                                                <Style TargetType="Grid">
                                                     <Style.Triggers>
                                                         <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="{x:Null}">
                                                             <Setter Property="Visibility" Value="Collapsed"/>
@@ -432,8 +430,40 @@
                                                         </DataTrigger>
                                                     </Style.Triggers>
                                                 </Style>
-                                            </ContentControl.Style>
-                                        </ContentControl>
+                                            </Grid.Style>
+                                            <Rectangle Fill="#2EFFFFFF" Height="2" RadiusX="1" RadiusY="1" VerticalAlignment="Center"/>
+                                            <ProgressBar Maximum="{PluginSettings Plugin=HowLongToBeat, Path=Completionist}" Value="{Binding Playtime, Mode=OneWay}">
+                                                <ProgressBar.Template>
+                                                    <ControlTemplate TargetType="ProgressBar">
+                                                        <Grid>
+                                                            <Border x:Name="PART_Track"/>
+                                                            <Rectangle Fill="{DynamicResource TextBrush}" Height="2" HorizontalAlignment="Left" RadiusX="1" RadiusY="1" VerticalAlignment="Center" x:Name="PART_Indicator"/>
+                                                        </Grid>
+                                                    </ControlTemplate>
+                                                </ProgressBar.Template>
+                                            </ProgressBar>
+                                            <ProgressBar Maximum="{PluginSettings Plugin=HowLongToBeat, Path=Completionist}" Value="{PluginSettings Plugin=HowLongToBeat, Path=MainStory}">
+                                                <ProgressBar.Template>
+                                                    <ControlTemplate TargetType="ProgressBar">
+                                                        <Grid>
+                                                            <Border x:Name="PART_Track"/>
+                                                            <Border BorderBrush="#8CFFFFFF" BorderThickness="0,0,1,0" HorizontalAlignment="Left" x:Name="PART_Indicator"/>
+                                                        </Grid>
+                                                    </ControlTemplate>
+                                                </ProgressBar.Template>
+                                            </ProgressBar>
+                                            <ProgressBar Maximum="{PluginSettings Plugin=HowLongToBeat, Path=Completionist}" Value="{PluginSettings Plugin=HowLongToBeat, Path=MainExtra}">
+                                                <ProgressBar.Template>
+                                                    <ControlTemplate TargetType="ProgressBar">
+                                                        <Grid>
+                                                            <Border x:Name="PART_Track"/>
+                                                            <Border BorderBrush="#8CFFFFFF" BorderThickness="0,0,1,0" HorizontalAlignment="Left" x:Name="PART_Indicator"/>
+                                                        </Grid>
+                                                    </ControlTemplate>
+                                                </ProgressBar.Template>
+                                            </ProgressBar>
+                                            <Rectangle Fill="#8CFFFFFF" HorizontalAlignment="Right" Width="1"/>
+                                        </Grid>
                                         <!-- The play button is at the bottom right, so the description uses the space down to the bottom of the screen.
                                              Press Left from the button to focus the description, Up/Down to scroll it, Right to go back to the button. -->
                                         <Grid HorizontalAlignment="Center" Margin="-15,40,0,0" VerticalAlignment="Center" Width="915">
@@ -494,9 +524,9 @@
                                     </Style.Triggers>
                                 </Style>
                             </StackPanel.Style>
+                            <!-- Opens the game menu. Left of the play button, which keeps the focus by default: Left from Play focuses Options, Left again focuses the description. -->
+                            <ButtonEx Content="{DynamicResource LOCGameOptions}" Height="60" HorizontalContentAlignment="Center" Margin="0,0,20,0" MinWidth="180" Style="{DynamicResource ButtonAltOutline}" VerticalAlignment="Center" x:Name="PART_ButtonOptions"/>
                             <ButtonEx Height="60" HorizontalContentAlignment="Center" Margin="0" MinWidth="240" Style="{DynamicResource ButtonAlt}" VerticalAlignment="Center" x:Name="PART_ButtonContext"/>
-                            <!-- Opens the game menu. To the right of the play button, so Left from the play button still focuses the description. -->
-                            <ButtonEx Content="{DynamicResource LOCGameOptions}" Height="60" HorizontalContentAlignment="Center" Margin="20,0,0,0" MinWidth="180" Style="{DynamicResource ButtonAlt}" VerticalAlignment="Center" x:Name="PART_ButtonOptions"/>
                         </StackPanel>
                         <!-- Age Rating -->
                         <StackPanel Grid.RowSpan="3" HorizontalAlignment="Right" Margin="0,0,40,60" VerticalAlignment="Bottom" Visibility="Collapsed">

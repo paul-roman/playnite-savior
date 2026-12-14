@@ -88,6 +88,50 @@
             </Setter.Value>
         </Setter>
     </Style>
+    <!-- Same as ButtonAlt, with a thin pale outline instead of a gray fill when not focused -->
+    <Style TargetType="Button" x:Key="ButtonAltOutline">
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Height" Value="60"/>
+        <Setter Property="Margin" Value="0"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid Background="{TemplateBinding Background}">
+                        <Border Background="Transparent" BorderBrush="#80FFFFFF" BorderThickness="2" CornerRadius="30" x:Name="MainBackground"/>
+                        <Border BorderThickness="3" CornerRadius="35" Margin="-6" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" Style="{DynamicResource AnimatedBorderBrush}" Tag="False" Visibility="Collapsed" x:Name="MainBorder"/>
+                        <TextBlock FontSize="26" FontWeight="SemiBold" Foreground="{TemplateBinding Foreground}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="25,0" Style="{DynamicResource ButtonTextBlockBaseStyle}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" x:Name="Text">
+                            <ContentPresenter/>
+                        </TextBlock>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{DynamicResource TextBrushDark}"/>
+                            <Setter Property="Opacity" Value="0.5"/>
+                        </Trigger>
+                        <Trigger Property="IsFocused" Value="True">
+                            <Setter Property="Foreground" Value="{DynamicResource TextBrushDark}"/>
+                            <Setter Property="Tag" TargetName="MainBorder" Value="True"/>
+                            <Setter Property="Visibility" TargetName="MainBorder" Value="Visible"/>
+                            <Setter Property="Opacity" TargetName="MainBackground" Value="1"/>
+                            <Setter Property="Background" TargetName="MainBackground" Value="#f8f8ff"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Visibility" TargetName="MainBorder" Value="Visible"/>
+                            <Setter Property="Background" TargetName="MainBackground" Value="#f8f8ff"/>
+                            <Setter Property="Foreground" Value="{DynamicResource TextBrushDark}"/>
+                            <Setter Property="Opacity" TargetName="MainBackground" Value="1"/>
+                            <Setter Property="Tag" TargetName="MainBorder" Value="True"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
     <Style TargetType="Button" x:Key="ButtonMenu">
         <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
         <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
