@@ -369,10 +369,16 @@
                                                 </Rectangle.Style>
                                             </Rectangle>
                                             <ScrollViewerEx CustomScrollAmount="42" FocusVisualStyle="{x:Null}" Focusable="True" Height="340" Margin="15,0,0,0" ScrollViewer.VerticalScrollBarVisibility="Hidden" x:Name="PART_ScrollHtmlDescription">
-                                                <HtmlTextView FocusVisualStyle="{x:Null}" HtmlFontFamily="Lato" HtmlFontSize="18" HtmlForeground="{DynamicResource TextColor}" LinkForeground="{DynamicResource GlyphColor}" x:Name="PART_HtmlDescription"/>
+                                                <HtmlTextView FocusVisualStyle="{x:Null}" HtmlFontFamily="Lato" Margin="0,15,0,60" HtmlFontSize="18" HtmlForeground="{DynamicResource TextColor}" LinkForeground="{DynamicResource GlyphColor}" x:Name="PART_HtmlDescription"/>
                                             </ScrollViewerEx>
+                                            <!-- Short fades at the top (15 px) and bottom (60 px). The text has the same margins, so its first and last lines are fully readable at each end of the scroll. -->
                                             <Grid.OpacityMask>
-                                                <ImageBrush ImageSource="{ThemeFile 'Images/ScrollFade.png'}" RenderOptions.BitmapScalingMode="Fant" Stretch="UniformToFill"/>
+                                                <LinearGradientBrush EndPoint="0,1" StartPoint="0,0">
+                                                    <GradientStop Color="#00000000" Offset="0"/>
+                                                    <GradientStop Color="#FF000000" Offset="0.044"/>
+                                                    <GradientStop Color="#FF000000" Offset="0.824"/>
+                                                    <GradientStop Color="#00000000" Offset="1"/>
+                                                </LinearGradientBrush>
                                             </Grid.OpacityMask>
                                         </Grid>
                                     </StackPanel>
@@ -380,7 +386,7 @@
                             </StackPanel>
                         </StackPanel>
                         <!-- Button -->
-                        <StackPanel Grid.RowSpan="3" IsEnabled="True" Orientation="Horizontal" Panel.ZIndex="-46" x:Name="GameButtons">
+                        <StackPanel Grid.ColumnSpan="2" Grid.RowSpan="3" IsEnabled="True" Orientation="Horizontal" Panel.ZIndex="-46" x:Name="GameButtons">
                             <StackPanel.Style>
                                 <Style>
                                     <Setter Property="ItemsControl.Opacity" Value="0"/>
