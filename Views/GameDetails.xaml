@@ -353,8 +353,22 @@
                                                 <TextBlock FontFamily="Lato" FontSize="18" FontWeight="SemiBold" Foreground="LightGray" Text="{PluginSettings Plugin=HowLongToBeat, Path=CompletionistFormat}"/>
                                             </StackPanel>
                                         </StackPanel>
-                                        <Grid Height="250" HorizontalAlignment="Center" Margin="0,40,0,0" VerticalAlignment="Center" Width="900">
-                                            <ScrollViewerEx FocusVisualStyle="{x:Null}" ScrollViewer.VerticalScrollBarVisibility="Hidden" x:Name="PART_ScrollHtmlDescription">
+                                        <!-- The play button is at the bottom right, so the description uses the space down to the bottom of the screen.
+                                             Press Left from the button to focus the description, Up/Down to scroll it, Right to go back to the button. -->
+                                        <Grid HorizontalAlignment="Center" Margin="-15,40,0,0" VerticalAlignment="Center" Width="915">
+                                            <Rectangle Fill="{DynamicResource GlyphBrush}" HorizontalAlignment="Left" Margin="0" RadiusX="1.5" RadiusY="1.5" Width="3">
+                                                <Rectangle.Style>
+                                                    <Style TargetType="Rectangle">
+                                                        <Setter Property="Visibility" Value="Hidden"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding ElementName=PART_ScrollHtmlDescription, Path=IsKeyboardFocusWithin}" Value="True">
+                                                                <Setter Property="Visibility" Value="Visible"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Rectangle.Style>
+                                            </Rectangle>
+                                            <ScrollViewerEx CustomScrollAmount="42" FocusVisualStyle="{x:Null}" Focusable="True" Height="340" Margin="15,0,0,0" ScrollViewer.VerticalScrollBarVisibility="Hidden" x:Name="PART_ScrollHtmlDescription">
                                                 <HtmlTextView FocusVisualStyle="{x:Null}" HtmlFontFamily="Lato" HtmlFontSize="18" HtmlForeground="{DynamicResource TextColor}" LinkForeground="{DynamicResource GlyphColor}" x:Name="PART_HtmlDescription"/>
                                             </ScrollViewerEx>
                                             <Grid.OpacityMask>
@@ -371,8 +385,8 @@
                                 <Style>
                                     <Setter Property="ItemsControl.Opacity" Value="0"/>
                                     <Setter Property="ItemsControl.VerticalAlignment" Value="Bottom"/>
-                                    <Setter Property="ItemsControl.HorizontalAlignment" Value="Left"/>
-                                    <Setter Property="ItemsControl.Margin" Value="70,0,0,60"/>
+                                    <Setter Property="ItemsControl.HorizontalAlignment" Value="Right"/>
+                                    <Setter Property="ItemsControl.Margin" Value="0,0,50,60"/>
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding ElementName=GDId, Path=Opacity}" Value="1">
                                             <DataTrigger.EnterActions>
@@ -393,7 +407,7 @@
                                     </Style.Triggers>
                                 </Style>
                             </StackPanel.Style>
-                            <ButtonEx Height="60" HorizontalContentAlignment="Center" Margin="0,0,20,0" MinWidth="240" Style="{DynamicResource ButtonAlt}" VerticalAlignment="Center" x:Name="PART_ButtonContext"/>
+                            <ButtonEx Height="60" HorizontalContentAlignment="Center" Margin="0" MinWidth="240" Style="{DynamicResource ButtonAlt}" VerticalAlignment="Center" x:Name="PART_ButtonContext"/>
                         </StackPanel>
                         <!-- Age Rating -->
                         <StackPanel Grid.RowSpan="3" HorizontalAlignment="Right" Margin="0,0,40,60" VerticalAlignment="Bottom" Visibility="Collapsed">
