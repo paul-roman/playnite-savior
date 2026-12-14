@@ -1,0 +1,173 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+	<Style TargetType="CheckBoxEx" x:Key="ItemFilterQuickPreset">
+		<Setter Property="Background" Value="Transparent"/>
+		<Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+		<Setter Property="SnapsToDevicePixels" Value="True"/>
+		<Setter Property="Foreground" Value="White"/>
+		<Setter Property="VerticalAlignment" Value="Center"/>
+		<Setter Property="Template">
+			<Setter.Value>
+				<ControlTemplate TargetType="CheckBoxEx">
+					<Grid x:Name="GridBox">
+						<Grid.Style>
+							<Style>
+								<Setter Property="ItemsControl.Margin" Value="12.5,0,12.5,0"/>
+								<Setter Property="ItemsControl.Width" Value="150"/>
+								<Setter Property="ItemsControl.Height" Value="60"/>
+								<Setter Property="ItemsControl.Opacity" Value="0.8"/>
+								<Style.Triggers/>
+							</Style>
+						</Grid.Style>
+						<Border BorderBrush="#7000" BorderThickness="1" CornerRadius="10" Margin="3,3,3,3" Opacity="0.6" Visibility="Collapsed" x:Name="Shadow">
+							<Border.Effect>
+								<BlurEffect Radius="5"/>
+							</Border.Effect>
+						</Border>
+						<Border BorderThickness="3" CornerRadius="10" Margin="0" Opacity="0" Style="{DynamicResource AnimatedBorderBrush}" Tag="False" Visibility="Collapsed" x:Name="MainBorder"/>
+						<Border CornerRadius="5" Margin="6" Tag="False" Visibility="Collapsed" x:Name="FlashMenuBorder"/>
+						<Image HorizontalAlignment="Center" Margin="15" MaxHeight="35" MaxWidth="125" RenderOptions.BitmapScalingMode="Fant" RenderTransformOrigin="0.5,0.5" Source="{ThemeFileBinding Name, PathFormat='Icons/_Filter/{0}.png'}" Stretch="Uniform" VerticalAlignment="Center" x:Name="FilterIcon">
+							<Image.Style>
+								<Style TargetType="Image">
+									<Style.Triggers>
+										<DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Visibility}" Value="Visible">
+											<Setter Property="Effect">
+												<Setter.Value>
+													<DropShadowEffect BlurRadius="0" Color="Black" Opacity="0.8" RenderingBias="Quality" ShadowDepth="1"/>
+												</Setter.Value>
+											</Setter>
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+							</Image.Style>
+						</Image>
+						<Image HorizontalAlignment="Center" Margin="15" MaxHeight="35" MaxWidth="125" Opacity="0.8" RenderOptions.BitmapScalingMode="Fant" RenderTransformOrigin="0.5,0.5" Source="{ThemeFileBinding Name, PathFormat='Icons/_FilterInverted/{0}.png'}" Stretch="Uniform" VerticalAlignment="Center" x:Name="FilterIconInverted"/>
+						<Viewbox MaxWidth="125" Stretch="Uniform" StretchDirection="DownOnly">
+							<TextBlock FontFamily="Lato" FontSize="28" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" Margin="0,0,3,0" Padding="20" Text="{Binding Name}" VerticalAlignment="Center" x:Name="TextContent">
+								<TextBlock.Style>
+									<Style TargetType="TextBlock">
+										<Setter Property="Visibility" Value="Collapsed"/>
+										<Style.Triggers>
+											<MultiDataTrigger>
+												<MultiDataTrigger.Conditions>
+													<Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=Visibility}" Value="Visible"/>
+													<Condition Binding="{Binding ElementName=FilterIcon, Path=Source}" Value="{x:Null}"/>
+												</MultiDataTrigger.Conditions>
+												<Setter Property="Effect">
+													<Setter.Value>
+														<DropShadowEffect BlurRadius="0" Color="Black" Opacity="0.8" RenderingBias="Quality" ShadowDepth="1"/>
+													</Setter.Value>
+												</Setter>
+											</MultiDataTrigger>
+											<DataTrigger Binding="{Binding ElementName=FilterIcon, Path=Source}" Value="{x:Null}">
+												<Setter Property="Visibility" Value="Visible"/>
+											</DataTrigger>
+											<DataTrigger Binding="{Binding ElementName=FilterIconInverted, Path=Visibility}" Value="Visible">
+												<Setter Property="Visibility" Value="Collapsed"/>
+											</DataTrigger>
+										</Style.Triggers>
+									</Style>
+								</TextBlock.Style>
+							</TextBlock>
+						</Viewbox>
+						<Viewbox MaxWidth="125" Stretch="Uniform" StretchDirection="DownOnly">
+							<TextBlock FontFamily="Lato" FontSize="28" FontWeight="Bold" Foreground="Black" HorizontalAlignment="Center" Margin="0,0,3,0" Padding="20" Text="{Binding Name}" VerticalAlignment="Center" x:Name="TextContentInverted">
+								<TextBlock.Style>
+									<Style TargetType="TextBlock">
+										<Setter Property="Visibility" Value="Collapsed"/>
+										<Style.Triggers>
+											<DataTrigger Binding="{Binding ElementName=FilterIconInverted, Path=Source}" Value="{x:Null}">
+												<Setter Property="Visibility" Value="Visible"/>
+											</DataTrigger>
+											<DataTrigger Binding="{Binding ElementName=TextContent, Path=Visibility}" Value="Visible">
+												<Setter Property="Visibility" Value="Collapsed"/>
+											</DataTrigger>
+											<DataTrigger Binding="{Binding ElementName=FilterIcon, Path=Visibility}" Value="Visible">
+												<Setter Property="Visibility" Value="Collapsed"/>
+											</DataTrigger>
+										</Style.Triggers>
+									</Style>
+								</TextBlock.Style>
+							</TextBlock>
+						</Viewbox>
+					</Grid>
+					<ControlTemplate.Triggers>
+						<Trigger Property="IsFocused" Value="True">
+							<Setter Property="Opacity" TargetName="GridBox" Value="1"/>
+							<Setter Property="Tag" TargetName="MainBorder" Value="True"/>
+							<Setter Property="Visibility" TargetName="MainBorder" Value="Visible"/>
+							<Setter Property="Tag" TargetName="FlashMenuBorder" Value="True"/>
+							<Setter Property="Background" TargetName="FlashMenuBorder" Value="#f8f8ff"/>
+							<Setter Property="Opacity" TargetName="FlashMenuBorder" Value="0.9"/>
+							<Setter Property="Visibility" TargetName="FlashMenuBorder" Value="Visible"/>
+							<Setter Property="Visibility" TargetName="FilterIcon" Value="Collapsed"/>
+							<Setter Property="Visibility" TargetName="TextContent" Value="Collapsed"/>
+							<Setter Property="Foreground" TargetName="TextContentInverted" Value="Black"/>
+							<Setter Property="Opacity" TargetName="TextContentInverted" Value="1"/>
+						</Trigger>
+						<Trigger Property="IsFocused" Value="False">
+							<Setter Property="Visibility" TargetName="FlashMenuBorder" Value="Visible"/>
+							<Setter Property="Visibility" TargetName="FilterIconInverted" Value="Collapsed"/>
+							<Setter Property="Opacity" TargetName="FilterIcon" Value="1"/>
+							<Setter Property="Opacity" TargetName="TextContent" Value="1"/>
+						</Trigger>
+						<Trigger Property="IsChecked" Value="True">
+							<Setter Property="Opacity" TargetName="GridBox" Value="1"/>
+							<Setter Property="Visibility" TargetName="FlashMenuBorder" Value="Visible"/>
+							<Setter Property="Visibility" TargetName="Shadow" Value="Visible"/>
+							<Setter Property="Background" TargetName="FlashMenuBorder" Value="#f8f8ff"/>
+							<Setter Property="Visibility" TargetName="FilterIcon" Value="Collapsed"/>
+							<Setter Property="Visibility" TargetName="FilterIconInverted" Value="Visible"/>
+							<Setter Property="Opacity" TargetName="TextContent" Value="0"/>
+							<Setter Property="Visibility" TargetName="TextContent" Value="Collapsed"/>
+							<Setter Property="Foreground" TargetName="TextContentInverted" Value="Black"/>
+							<Setter Property="Opacity" TargetName="TextContentInverted" Value="1"/>
+						</Trigger>
+						<Trigger Property="IsMouseOver" Value="True">
+							<Setter Property="Opacity" TargetName="GridBox" Value="1"/>
+							<Setter Property="Tag" TargetName="MainBorder" Value="True"/>
+							<Setter Property="Visibility" TargetName="MainBorder" Value="Visible"/>
+							<Setter Property="Visibility" TargetName="FlashMenuBorder" Value="Visible"/>
+							<Setter Property="Background" TargetName="FlashMenuBorder" Value="#f8f8ff"/>
+							<Setter Property="Opacity" TargetName="FlashMenuBorder" Value="0.9"/>
+							<Setter Property="Visibility" TargetName="FilterIcon" Value="Collapsed"/>
+							<Setter Property="Visibility" TargetName="FilterIconInverted" Value="Visible"/>
+							<Setter Property="Visibility" TargetName="TextContent" Value="Collapsed"/>
+							<Setter Property="Foreground" TargetName="TextContentInverted" Value="Black"/>
+						</Trigger>
+					</ControlTemplate.Triggers>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+	<Style TargetType="{x:Type FilterPresetSelector}">
+		<Setter Property="Focusable" Value="False"/>
+		<Setter Property="MaxWidth" Value="{StaticResource DesignWidth}"/>
+		<Setter Property="Template">
+			<Setter.Value>
+				<ControlTemplate TargetType="{x:Type FilterPresetSelector}">
+					<ItemsControlEx Focusable="False" HorizontalLayout="True" KeyboardNavigation.DirectionalNavigation="Once" x:Name="PART_ItemsFilterPresets">
+						<ItemsControl.ItemsPanel>
+							<ItemsPanelTemplate>
+								<StackPanel Orientation="Horizontal">
+									<StackPanel.Style>
+										<Style>
+											<Setter Property="ItemsControl.MaxWidth" Value="1760"/>
+											<Style.Triggers/>
+										</Style>
+									</StackPanel.Style>
+								</StackPanel>
+							</ItemsPanelTemplate>
+						</ItemsControl.ItemsPanel>
+						<ItemsControl.Template>
+							<ControlTemplate>
+								<ScrollViewer CanContentScroll="True" Focusable="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
+									<ItemsPresenter/>
+								</ScrollViewer>
+							</ControlTemplate>
+						</ItemsControl.Template>
+					</ItemsControlEx>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+</ResourceDictionary>

@@ -1,0 +1,1094 @@
+﻿<ResourceDictionary mc:Ignorable="d" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Style TargetType="{x:Type Main}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Main}">
+                    <Grid Background="#FF000000" d:DataContext="{x:Static DesignMainViewModel.DesignIntance}" d:DesignHeight="{StaticResource DesignHeight}" d:DesignWidth="{StaticResource DesignWidth}" x:Name="PART_MainHost">
+                        <Grid Grid.RowSpan="3" VerticalAlignment="Center" Width="{Binding ActualWidth, ElementName=PART_ViewHost}" x:Name="MainGrid">
+                            <Grid.Style>
+                                <Style>
+                                    <Setter Property="ItemsControl.Opacity" Value="0"/>
+                                    <Setter Property="ItemsControl.Visibility" Value="Collapsed"/>
+                                    <Setter Property="ItemsControl.Margin" Value="0,0,0,0"/>
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding ElementName=ChangeViewButton, Path=IsChecked}" Value="True"/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="ItemsControl.Opacity" Value="0.99"/>
+                                            <Setter Property="ItemsControl.Visibility" Value="Visible"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding ElementName=ChangeViewButton, Path=IsChecked}" Value="False"/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="ItemsControl.Opacity" Value="0.99"/>
+                                            <Setter Property="ItemsControl.Visibility" Value="Visible"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding ElementName=SwitchLayoutButton, Path=IsChecked}" Value="True"/>
+                                                <Condition Binding="{Binding ElementName=ChangeViewButton, Path=IsChecked}" Value="False"/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="ItemsControl.Visibility" Value="Visible"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding ElementName=SwitchLayoutButton, Path=IsChecked}" Value="True"/>
+                                                <Condition Binding="{Binding ElementName=ChangeViewButton, Path=IsChecked}" Value="True"/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="ItemsControl.Visibility" Value="Visible"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding ElementName=SwitchLayoutButton, Path=Visibility}" Value="Visible"/>
+                                                <Condition Binding="{Binding ElementName=SwitchLayoutButton, Path=IsChecked}" Value="True"/>
+                                                <Condition Binding="{Binding ElementName=ChangeViewButton, Path=IsChecked}" Value="True"/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="ItemsControl.Visibility" Value="Collapsed"/>
+                                        </MultiDataTrigger>
+                                        <DataTrigger Binding="{Binding ElementName=PART_ElemGameDetails, Path=Visibility}" Value="Visible">
+                                            <Setter Property="ItemsControl.Opacity" Value="0.7"/>
+                                            <Setter Property="ItemsControl.Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding ElementName=MainBackgroundImageButton, Path=IsChecked}" Value="False">
+                                            <Setter Property="ItemsControl.Visibility" Value="Visible"/>
+                                            <Setter Property="ItemsControl.Opacity" Value="0.99"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Grid.Style>
+                            <Grid Visibility="Visible">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="6*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="6*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="6*"/>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="6*"/>
+                                </Grid.RowDefinitions>
+                                <Grid Grid.Column="1" Grid.Row="1" RenderTransformOrigin="0.5,0.5">
+                                    <Grid.RenderTransform>
+                                        <TransformGroup>
+                                            <ScaleTransform ScaleX="15" ScaleY="15"/>
+                                            <SkewTransform/>
+                                            <RotateTransform/>
+                                            <TranslateTransform/>
+                                        </TransformGroup>
+                                    </Grid.RenderTransform>
+                                    <FadeImage BlurAmount="{Binding ElementName=SizeGridBlur, Path=ActualHeight}" Grid.Column="1" Grid.Row="1" HorizontalAlignment="Center" IsBlurEnabled="true" RenderOptions.BitmapScalingMode="Fant" RenderTransformOrigin="0.5,0.5" Source="{Binding SelectedGame.DisplayBackgroundImageObject}" SourceUpdateDelay="300" Stretch="UniformToFill" Visibility="Visible" x:Name="Fade">
+                                        <FadeImage.Style>
+                                            <Style>
+                                                <Setter Property="ItemsControl.VerticalAlignment" Value="Bottom"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding ElementName=PART_ElemGameDetails, Path=Visibility}" Value="Visible">
+                                                        <Setter Property="ItemsControl.VerticalAlignment" Value="Center"/>
+                                                    </DataTrigger>
+                                                    <MultiDataTrigger>
+                                                        <MultiDataTrigger.Conditions>
+                                                            <Condition Binding="{Binding ElementName=PART_ElemGameDetails, Path=Visibility}" Value="Visible"/>
+                                                        </MultiDataTrigger.Conditions>
+                                                        <Setter Property="FadeImage.LayoutTransform">
+                                                            <Setter.Value>
+                                                                <ScaleTransform ScaleX="3" ScaleY="3"/>
+                                                            </Setter.Value>
+                                                        </Setter>
+                                                    </MultiDataTrigger>
+                                                    <MultiDataTrigger>
+                                                        <MultiDataTrigger.Conditions>
+                                                            <Condition Binding="{Binding ElementName=MainBackgroundImageButton, Path=IsChecked}" Value="False"/>
+                                                        </MultiDataTrigger.Conditions>
+                                                        <Setter Property="FadeImage.LayoutTransform">
+                                                            <Setter.Value>
+                                                                <ScaleTransform ScaleX="3" ScaleY="3"/>
+                                                            </Setter.Value>
+                                                        </Setter>
+                                                    </MultiDataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </FadeImage.Style>
+                                        <FadeImage.RenderTransform>
+                                            <TransformGroup>
+                                                <ScaleTransform/>
+                                                <SkewTransform/>
+                                                <RotateTransform/>
+                                                <TranslateTransform/>
+                                            </TransformGroup>
+                                        </FadeImage.RenderTransform>
+                                    </FadeImage>
+                                </Grid>
+                                <Grid Grid.Column="1" Grid.Row="1" Visibility="Hidden" x:Name="SizeGrid">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="35*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="35*"/>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+                                    <Grid Grid.Column="1" Grid.Row="1" x:Name="SizeGridSecond"/>
+                                    <StackPanel Grid.Column="1" Grid.Row="1" MinHeight="0" x:Name="SizeGridBlur">
+                                        <Grid Height="1"/>
+                                        <Grid Height="{Binding ElementName=SizeGridSecond, Path=ActualHeight}"/>
+                                        <Grid Height="{Binding ElementName=SizeGridSecond, Path=ActualWidth}"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Grid>
+                        </Grid>
+                        <Grid x:Name="PART_ViewHost">
+                            <Grid.Style>
+                                <Style>
+                                    <Setter Property="ItemsControl.Opacity" Value="1"/>
+                                    <Setter Property="ItemsControl.Margin" Value="0,0,0,0"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ElementName=PART_ListGameItems, Path=Visibility}" Value="Visible">
+                                            <DataTrigger.EnterActions>
+                                                <BeginStoryboard>
+                                                    <Storyboard>
+                                                        <DoubleAnimation BeginTime="0:0:0" Duration="0:0:0.5" From="0" Storyboard.TargetProperty="Opacity" To="1"/>
+                                                    </Storyboard>
+                                                </BeginStoryboard>
+                                            </DataTrigger.EnterActions>
+                                            <DataTrigger.ExitActions>
+                                                <BeginStoryboard>
+                                                    <Storyboard>
+                                                        <DoubleAnimation Duration="0:0:0" From="0" Storyboard.TargetProperty="Opacity" To="0"/>
+                                                    </Storyboard>
+                                                </BeginStoryboard>
+                                            </DataTrigger.ExitActions>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Grid.Style>
+                            <Grid.RowDefinitions>
+                                <RowDefinition>
+                                    <RowDefinition.Style>
+                                        <Style TargetType="RowDefinition">
+                                            <Setter Property="Height" Value="620"/>
+                                            <Style.Triggers>
+                                                <MultiDataTrigger>
+                                                    <MultiDataTrigger.Conditions>
+                                                        <Condition Binding="{Binding ElementName=SwitchLayoutButton, Path=Visibility}" Value="Visible"/>
+                                                        <Condition Binding="{Binding ElementName=SwitchLayoutButton, Path=IsChecked}" Value="True"/>
+                                                        <Condition Binding="{Binding ElementName=ChangeViewButton, Path=IsChecked}" Value="True"/>
+                                                    </MultiDataTrigger.Conditions>
+                                                    <Setter Property="Height" Value="520"/>
+                                                </MultiDataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </RowDefinition.Style>
+                                </RowDefinition>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid Background="#00000000" FocusVisualStyle="{x:Null}" Grid.Row="0" Height="100" Margin="0,0,0,0" Panel.ZIndex="1" VerticalAlignment="Top">
+                                <Grid.Style>
+                                    <Style>
+                                        <Setter Property="ItemsControl.Opacity" Value="0"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ElementName=PART_ViewHost, Path=Visibility}" Value="Visible">
+                                                <DataTrigger.EnterActions>
+                                                    <BeginStoryboard>
+                                                        <Storyboard>
+                                                            <DoubleAnimation BeginTime="0:0:0.5" Duration="0:0:0.5" From="0" Storyboard.TargetProperty="Opacity" To="1"/>
+                                                        </Storyboard>
+                                                    </BeginStoryboard>
+                                                </DataTrigger.EnterActions>
+                                                <DataTrigger.ExitActions>
+                                                    <BeginStoryboard>
+                                                        <Storyboard>
+                                                            <DoubleAnimation Duration="0:0:0" From="1" Storyboard.TargetProperty="Opacity" To="1"/>
+                                                        </Storyboard>
+                                                    </BeginStoryboard>
+                                                </DataTrigger.ExitActions>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Grid.Style>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="100"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="20"/>
+                                </Grid.ColumnDefinitions>
+                                <ContentControl Focusable="False" FontSize="42" Grid.Column="2" Margin="20,3,10,0" VerticalAlignment="Center" x:Name="PART_ElemBatteryStatus">
+                                    <ContentControl.Style>
+                                        <Style TargetType="ContentControl">
+                                            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding PowerStatus.Charge}" Value="Critical">
+                                                    <Setter Property="Content" Value="{DynamicResource BatteryStatusCritical}"/>
+                                                    <Setter Property="Foreground" Value="Red"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding PowerStatus.Charge}" Value="Low">
+                                                    <Setter Property="Content" Value="{DynamicResource BatteryStatusLow}"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding PowerStatus.Charge}" Value="Medium">
+                                                    <Setter Property="Content" Value="{DynamicResource BatteryStatusMedium}"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding PowerStatus.Charge}" Value="High">
+                                                    <Setter Property="Content" Value="{DynamicResource BatteryStatusHigh}"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding PowerStatus.IsCharging}" Value="True">
+                                                    <Setter Property="Content" Value="{DynamicResource BatteryStatusCharging}"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </ContentControl.Style>
+                                    <ContentControl.Effect>
+                                        <DropShadowEffect BlurRadius="0" Color="Black" Opacity="0.8" RenderingBias="Quality" ShadowDepth="1"/>
+                                    </ContentControl.Effect>
+                                </ContentControl>
+                                <TextBlock Grid.Column="3" Margin="0,0,20,0" Style="{DynamicResource TextBlockBaseStyleAlt}" VerticalAlignment="Center" x:Name="PART_TextBatteryPercentage">
+                                    <TextBlock.Effect>
+                                        <DropShadowEffect BlurRadius="0" Color="Black" Opacity="0.8" RenderingBias="Quality" ShadowDepth="1"/>
+                                    </TextBlock.Effect>
+                                </TextBlock>
+                                <TextBlock FontSize="34" Grid.Column="7" Margin="35,-5,10,0" Style="{DynamicResource TextBlockBaseStyleAlt}" VerticalAlignment="Center" x:Name="PART_TextClock">
+                                    <TextBlock.Effect>
+                                        <DropShadowEffect BlurRadius="0" Color="Black" Opacity="0.8" RenderingBias="Quality" ShadowDepth="1"/>
+                                    </TextBlock.Effect>
+                                </TextBlock>
+                                <ButtonEx Grid.Column="4" Height="60" Margin="30,0,0,0" Style="{DynamicResource ButtonMenu}" VerticalAlignment="Center" Width="60" x:Name="PART_ButtonProgramUpdate">
+                                    <ButtonEx.Content>
+                                        <TextBlock FontFamily="{StaticResource FontIcoFont}" FontSize="34" HorizontalAlignment="Center" Text="" VerticalAlignment="Center">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding ElementName=PART_ButtonProgramUpdate, Path=IsFocused}" Value="False">
+                                                            <Setter Property="Effect">
+                                                                <Setter.Value>
+                                                                    <DropShadowEffect BlurRadius="0" Color="Black" Opacity="0.8" RenderingBias="Quality" ShadowDepth="1"/>
+                                                                </Setter.Value>
+                                                            </Setter>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </ButtonEx.Content>
+                                </ButtonEx>
+                                <ButtonEx Focusable="True" Grid.Column="5" Height="60" Margin="30,0,0,0" VerticalAlignment="Center" Width="60" x:Name="PART_ButtonNotifications">
+                                    <Button.Content>
+                                        <Grid>
+                                            <TextBlock FontFamily="{StaticResource FontIcoFont}" FontSize="38" HorizontalAlignment="Center" Text="" VerticalAlignment="Center">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding ElementName=PART_ButtonNotifications, Path=IsFocused}" Value="False">
+                                                                <Setter Property="Effect">
+                                                                    <Setter.Value>
+                                                                        <DropShadowEffect BlurRadius="0" Color="Black" Opacity="0.8" RenderingBias="Quality" ShadowDepth="1"/>
+                                                                    </Setter.Value>
+                                                                </Setter>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                            <TextBlock FontSize="24" Foreground="OrangeRed" HorizontalAlignment="Right" Margin="25,20,0,0" Text="●" VerticalAlignment="Bottom"/>
+                                        </Grid>
+                                    </Button.Content>
+                                    <Button.Style>
+                                        <Style BasedOn="{StaticResource ButtonMenu}" TargetType="Button">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Api Notifications.Count}" Value="0">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Button.Style>
+                                </ButtonEx>
+                                <CheckBoxEx Grid.Column="9" Height="55" IsChecked="{Settings Fullscreen.HorizontalLayout, Mode=TwoWay}" Margin="30,0,0,0" Style="{DynamicResource ChangeViewButton}" Width="55" x:Name="ChangeViewButton"/>
+                                <ButtonEx Grid.Column="10" Height="60" Margin="25,0,0,0" Style="{DynamicResource ButtonMenu}" VerticalAlignment="Center" Width="60" x:Name="PART_ButtonMainMenu">
+                                    <ButtonEx.Content>
+                                        <TextBlock FontFamily="{StaticResource FontIcoFont}" FontSize="40" FontWeight="Light" HorizontalAlignment="Center" Text="" VerticalAlignment="Center">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding ElementName=PART_ButtonMainMenu, Path=IsFocused}" Value="False">
+                                                            <Setter Property="Effect">
+                                                                <Setter.Value>
+                                                                    <DropShadowEffect BlurRadius="0" Color="Black" Opacity="0.8" RenderingBias="Quality" ShadowDepth="1"/>
+                                                                </Setter.Value>
+                                                            </Setter>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </ButtonEx.Content>
+                                </ButtonEx>
+                                <CheckBoxEx Grid.Column="8" Height="55" Margin="25,0,0,0" Style="{DynamicResource BackgroundImageRatioButton}" VerticalAlignment="Center" Width="55" x:Name="SwitchLayoutButton"/>
+                            </Grid>
+                            <Border Background="#A0000000" Grid.RowSpan="3" Panel.ZIndex="-45" x:Name="MainBackgroundBorder">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="Height" Value="{StaticResource DesignHeight}"/>
+                                        <Setter Property="Width" Value="{Binding ActualWidth, ElementName=PART_ViewHost}"/>
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Setter Property="Opacity" Value="0.1"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ElementName=MainBackgroundImageButton, Path=IsChecked}" Value="False">
+                                                <Setter Property="ItemsControl.Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                            </Border>
+                            <Border Grid.Row="0" Grid.RowSpan="3" Panel.ZIndex="-45" RenderOptions.BitmapScalingMode="Fant" x:Name="MainOverlay">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="Height" Value="{Binding ActualHeight, ElementName=BackgroundBorder}"/>
+                                        <Setter Property="Width" Value="{Binding ActualWidth, ElementName=BackgroundBorder}"/>
+                                        <Setter Property="VerticalAlignment" Value="{Binding VerticalAlignment, ElementName=BackgroundBorder}"/>
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Setter Property="Opacity" Value="1"/>
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <Condition Binding="{Binding ElementName=SwitchLayoutButton, Path=Visibility}" Value="Visible"/>
+                                                    <Condition Binding="{Binding ElementName=SwitchLayoutButton, Path=IsChecked}" Value="True"/>
+                                                    <Condition Binding="{Binding ElementName=ChangeViewButton, Path=IsChecked}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Height" Value="{Binding ActualHeight, ElementName=PART_ViewHost}"/>
+                                                <Setter Property="Width" Value="{Binding ActualWidth, ElementName=PART_ViewHost}"/>
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </MultiDataTrigger>
+                                            <DataTrigger Binding="{Binding Items.Count, ElementName=PART_ListGameItems}" Value="0">
+                                                <Setter Property="ItemsControl.Visibility" Value="Collapsed"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding ElementName=MainBackgroundImageButton, Path=IsChecked}" Value="False">
+                                                <Setter Property="ItemsControl.Visibility" Value="Collapsed"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <Border.Background>
+                                    <ImageBrush ImageSource="{ThemeFile 'Images/OverlayAlt.png'}" Stretch="Fill"/>
+                                </Border.Background>
+                            </Border>
+                            <Border Grid.Row="0" Grid.RowSpan="3" Panel.ZIndex="-45" RenderOptions.BitmapScalingMode="Fant" x:Name="BannerOverlay">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="Height" Value="{Binding ActualHeight, ElementName=BackgroundBorder}"/>
+                                        <Setter Property="Width" Value="{Binding ActualWidth, ElementName=BackgroundBorder}"/>
+                                        <Setter Property="VerticalAlignment" Value="{Binding VerticalAlignment, ElementName=BackgroundBorder}"/>
+                                        <Setter Property="Opacity" Value="1"/>
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Setter Property="Margin" Value="0,0,0,0"/>
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <Condition Binding="{Binding ElementName=SwitchLayoutButton, Path=IsChecked}" Value="False"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </MultiDataTrigger>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <Condition Binding="{Binding ElementName=SwitchLayoutButton, Path=IsChecked}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </MultiDataTrigger>
+                                            <DataTrigger Binding="{Binding Items.Count, ElementName=PART_ListGameItems}" Value="0">
+                                                <Setter Property="ItemsControl.Visibility" Value="Collapsed"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding ElementName=MainBackgroundImageButton, Path=IsChecked}" Value="False">
+                                                <Setter Property="ItemsControl.Visibility" Value="Collapsed"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <Border.Background>
+                                    <ImageBrush ImageSource="{ThemeFile 'Images/BannerOverlay.png'}" Stretch="Fill"/>
+                                </Border.Background>
+                            </Border>
+                            <Grid FocusVisualStyle="{x:Null}" Grid.Row="0" Grid.RowSpan="3" HorizontalAlignment="Right" Panel.ZIndex="-46" VerticalAlignment="Top" x:Name="BackgroundGrid">
+                                <Grid.Style>
+                                    <Style>
+                                        <Setter Property="ItemsControl.Height" Value="{Binding ActualHeight, ElementName=PART_ViewHost}"/>
+                                        <Setter Property="ItemsControl.Width" Value="{Binding ActualWidth, ElementName=PART_ViewHost}"/>
+                                        <Setter Property="ItemsControl.Opacity" Value="1"/>
+                                        <Setter Property="ItemsControl.Margin" Value="0,0,0,0"/>
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <Condition Binding="{Binding ElementName=SwitchLayoutButton, Path=IsChecked}" Value="False"/>
+                                                    <Condition Binding="{Binding ElementName=ChangeViewButton, Path=IsChecked}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="ItemsControl.Height" Value="620"/>
+                                            </MultiDataTrigger>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <Condition Binding="{Binding ElementName=SwitchLayoutButton, Path=IsChecked}" Value="False"/>
+                                                    <Condition Binding="{Binding ElementName=ChangeViewButton, Path=IsChecked}" Value="False"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="ItemsControl.Height" Value="620"/>
+                                            </MultiDataTrigger>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <Condition Binding="{Binding ElementName=SwitchLayoutButton, Path=Visibility}" Value="Collapsed"/>
+                                                    <Condition Binding="{Binding ElementName=ChangeViewButton, Path=IsChecked}" Value="False"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="ItemsControl.Height" Value="620"/>
+                                            </MultiDataTrigger>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <Condition Binding="{Binding ElementName=SwitchLayoutButton, Path=IsChecked}" Value="False"/>
+                                                    <Condition Binding="{Binding ElementName=ChangeViewButton, Path=IsChecked}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Border.OpacityMask">
+                                                    <Setter.Value>
+                                                        <LinearGradientBrush EndPoint="0,0.99" StartPoint="0,1">
+                                                            <GradientStop Color="#00000000" Offset="0"/>
+                                                            <GradientStop Color="#FF000000" Offset="1"/>
+                                                        </LinearGradientBrush>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </MultiDataTrigger>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <Condition Binding="{Binding ElementName=SwitchLayoutButton, Path=Visibility}" Value="Collapsed"/>
+                                                    <Condition Binding="{Binding ElementName=ChangeViewButton, Path=IsChecked}" Value="False"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Border.OpacityMask">
+                                                    <Setter.Value>
+                                                        <LinearGradientBrush EndPoint="0,0.99" StartPoint="0,1">
+                                                            <GradientStop Color="#00000000" Offset="0"/>
+                                                            <GradientStop Color="#FF000000" Offset="1"/>
+                                                        </LinearGradientBrush>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </MultiDataTrigger>
+                                            <DataTrigger Binding="{Binding ElementName=PART_ElemGameDetails, Path=Visibility}" Value="Visible">
+                                                <Setter Property="ItemsControl.Visibility" Value="Collapsed"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Items.Count, ElementName=PART_ListGameItems}" Value="0">
+                                                <Setter Property="ItemsControl.Visibility" Value="Collapsed"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding ElementName=MainBackgroundImageButton, Path=IsChecked}" Value="False">
+                                                <Setter Property="ItemsControl.Visibility" Value="Collapsed"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Grid.Style>
+                                <FadeImage RenderOptions.BitmapScalingMode="Fant" RenderTransformOrigin="0.5,0.5" x:Name="PART_ImageBackground">
+                                    <FadeImage.Style>
+                                        <Style TargetType="FadeImage">
+                                            <Setter Property="Stretch" Value="UniformToFill"/>
+                                            <Setter Property="HorizontalAlignment" Value="Center"/>
+                                            <Setter Property="VerticalAlignment" Value="Top"/>
+                                            <Style.Triggers/>
+                                        </Style>
+                                    </FadeImage.Style>
+                                </FadeImage>
+                                <Border Background="#00000000" Grid.Row="0" Grid.RowSpan="3" Height="{Binding ActualHeight, ElementName=BackgroundGrid}" HorizontalAlignment="Left" VerticalAlignment="Top" Width="{Binding ActualWidth, ElementName=PART_ViewHost}" x:Name="BackgroundBorder">
+                                    <Border.Style>
+                                        <Style>
+                                            <Setter Property="ItemsControl.Opacity" Value="0.3"/>
+                                            <Setter Property="ItemsControl.Visibility" Value="Visible"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Items.Count, ElementName=PART_ListGameItems}" Value="0">
+                                                    <Setter Property="ItemsControl.Visibility" Value="Collapsed"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding ElementName=PART_ElemGameDetails, Path=Visibility}" Value="Visible">
+                                                    <Setter Property="ItemsControl.Visibility" Value="Collapsed"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                </Border>
+                            </Grid>
+                            <StackPanel Grid.Row="0" HorizontalAlignment="Left" Orientation="Vertical" Panel.ZIndex="-45" VerticalAlignment="Top">
+                                <StackPanel.Style>
+                                    <Style>
+                                        <Setter Property="ItemsControl.Opacity" Value="0"/>
+                                        <Setter Property="ItemsControl.Visibility" Value="Collapsed"/>
+                                        <Setter Property="ItemsControl.Margin" Value="80,70,0,0"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Items.Count, ElementName=PART_ListGameItems}" Value="0">
+                                                <Setter Property="ItemsControl.Visibility" Value="Collapsed"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding ElementName=PART_ElemGameDetails, Path=Visibility}" Value="Visible">
+                                                <Setter Property="ItemsControl.Visibility" Value="Hidden"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding ElementName=Id, Path=Opacity}" Value="1">
+                                                <Setter Property="ItemsControl.Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <Condition Binding="{Binding ElementName=Id, Path=Opacity}" Value="1"/>
+                                                    <Condition Binding="{PluginSettings Plugin=ExtraMetadataLoader, Path=IsLogoAvailable}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <MultiDataTrigger.EnterActions>
+                                                    <BeginStoryboard>
+                                                        <Storyboard>
+                                                            <ThicknessAnimation BeginTime="0:0:0.5" Duration="0:0:1" From="80,150,0,0" Storyboard.TargetProperty="Margin" To="80,70,0,0">
+                                                                <ThicknessAnimation.EasingFunction>
+                                                                    <CubicEase EasingMode="EaseOut"/>
+                                                                </ThicknessAnimation.EasingFunction>
+                                                            </ThicknessAnimation>
+                                                            <DoubleAnimation BeginTime="0:0:0.5" Duration="0:0:0.7" From="0" Storyboard.TargetProperty="Opacity" To="1"/>
+                                                        </Storyboard>
+                                                    </BeginStoryboard>
+                                                </MultiDataTrigger.EnterActions>
+                                                <MultiDataTrigger.ExitActions>
+                                                    <BeginStoryboard>
+                                                        <Storyboard>
+                                                            <ThicknessAnimation Duration="0:0:0.7" From="80,70,0,0" Storyboard.TargetProperty="Margin" To="80,70,0,0">
+                                                                <ThicknessAnimation.EasingFunction>
+                                                                    <CubicEase EasingMode="EaseOut"/>
+                                                                </ThicknessAnimation.EasingFunction>
+                                                            </ThicknessAnimation>
+                                                            <DoubleAnimation Duration="0:0:0" From="1" Storyboard.TargetProperty="Opacity" To="0"/>
+                                                        </Storyboard>
+                                                    </BeginStoryboard>
+                                                </MultiDataTrigger.ExitActions>
+                                            </MultiDataTrigger>
+                                            <DataTrigger Binding="{PluginSettings Plugin=ExtraMetadataLoader, Path=IsLogoAvailable}" Value="False">
+                                                <Setter Property="ItemsControl.Visibility" Value="Visible"/>
+                                                <Setter Property="ItemsControl.Margin" Value="80,120,0,0"/>
+                                                <Setter Property="ItemsControl.Opacity" Value="1"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </StackPanel.Style>
+                                <StackPanel>
+                                    <StackPanel.Style>
+                                        <Style>
+                                            <Setter Property="ItemsControl.Margin" Value="0,0,0,0"/>
+                                            <Style.Triggers/>
+                                        </Style>
+                                    </StackPanel.Style>
+                                    <ContentControl MaxHeight="225" Visibility="Collapsed" Width="500" x:Name="ExtraMetadataLoader_LogoLoaderControl"/>
+                                    <TextBlock Name="LogoPath" Tag="{DynamicResource ExtraMetadataPath}" Visibility="Collapsed">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Text">
+                                                    <Setter.Value>
+                                                        <MultiBinding StringFormat="{}{0}{1}{2}{3}">
+                                                            <Binding Path="Tag" RelativeSource="{RelativeSource Self}"/>
+                                                            <Binding Source="\ExtraMetadata\games\"/>
+                                                            <Binding Path="SelectedGame.Id"/>
+                                                            <Binding Source="\logo.png"/>
+                                                        </MultiBinding>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                    <Image Height="225" HorizontalAlignment="Left" Name="LogoImage" RenderOptions.BitmapScalingMode="Fant" Stretch="Uniform" Tag="{DynamicResource UseAbsoluteExtraMetadataPath}" VerticalAlignment="Center" Width="500">
+                                        <Image.Style>
+                                            <Style TargetType="Image">
+                                                <Setter Property="Source" Value="{Binding ElementName=LogoPath, Path=Text}"/>
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="">
+                                                        <Setter Property="Source" Value="{Binding ElementName=LogoPath, Path=Text, Converter={StaticResource ImageStringToImageConverter}}"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="false">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding ElementName=LogoTrigger, Path=Opacity}" Value="1">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{PluginSettings Plugin=ExtraMetadataLoader, Path=IsLogoAvailable}" Value="False">
+                                                        <Setter Property="ItemsControl.Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Image.Style>
+                                    </Image>
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Left" MaxHeight="300" Orientation="Vertical" VerticalAlignment="Top" Width="600">
+                                <StackPanel.Style>
+                                    <Style>
+                                        <Setter Property="ItemsControl.Margin" Value="80,120,0,0"/>
+                                        <Setter Property="ItemsControl.Opacity" Value="0"/>
+                                        <Setter Property="ItemsControl.Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ElementName=Id, Path=Opacity}" Value="1">
+                                                <DataTrigger.EnterActions>
+                                                    <BeginStoryboard>
+                                                        <Storyboard>
+                                                            <ThicknessAnimation Duration="0:0:1" From="80,190,0,0" Storyboard.TargetProperty="Margin" To="80,120,0,0">
+                                                                <ThicknessAnimation.EasingFunction>
+                                                                    <CubicEase EasingMode="EaseOut"/>
+                                                                </ThicknessAnimation.EasingFunction>
+                                                            </ThicknessAnimation>
+                                                            <DoubleAnimation Duration="0:0:0.7" From="0" Storyboard.TargetProperty="Opacity" To="1"/>
+                                                        </Storyboard>
+                                                    </BeginStoryboard>
+                                                </DataTrigger.EnterActions>
+                                                <DataTrigger.ExitActions>
+                                                    <BeginStoryboard>
+                                                        <Storyboard>
+                                                            <ThicknessAnimation Duration="0:0:0.7" From="80,120,0,0" Storyboard.TargetProperty="Margin" To="80,120,0,0">
+                                                                <ThicknessAnimation.EasingFunction>
+                                                                    <CubicEase EasingMode="EaseOut"/>
+                                                                </ThicknessAnimation.EasingFunction>
+                                                            </ThicknessAnimation>
+                                                        </Storyboard>
+                                                    </BeginStoryboard>
+                                                </DataTrigger.ExitActions>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{PluginSettings Plugin=ExtraMetadataLoader, Path=IsLogoAvailable}" Value="False">
+                                                <Setter Property="ItemsControl.Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </StackPanel.Style>
+                                <TextBlock FontFamily="Lato" FontSize="46" FontWeight="SemiBold" Foreground="White" MaxHeight="150" Text="{Binding SelectedGame.DisplayName, NotifyOnTargetUpdated=True}" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" VerticalAlignment="Center" x:Name="GameTitle">
+                                    <TextBlock.Style>
+                                        <Style>
+                                            <Setter Property="ItemsControl.Opacity" Value="0"/>
+                                            <Setter Property="ItemsControl.Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding ElementName=Id, Path=Opacity}" Value="1">
+                                                    <DataTrigger.EnterActions>
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <DoubleAnimation BeginTime="0:0:0" Duration="0:0:0.7" From="0" Storyboard.TargetProperty="Opacity" To="1"/>
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </DataTrigger.EnterActions>
+                                                    <DataTrigger.ExitActions>
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <DoubleAnimation Duration="0:0:0" From="1" Storyboard.TargetProperty="Opacity" To="0"/>
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </DataTrigger.ExitActions>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{PluginSettings Plugin=ExtraMetadataLoader, Path=IsLogoAvailable}" Value="False">
+                                                    <Setter Property="ItemsControl.Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                    <TextBlock.Effect>
+                                        <DropShadowEffect BlurRadius="0" Color="Black" Opacity="0.8" RenderingBias="Quality" ShadowDepth="1"/>
+                                    </TextBlock.Effect>
+                                </TextBlock>
+                            </StackPanel>
+                            <StackPanel Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Bottom" x:Name="GameButtonStack">
+                                <StackPanel.Style>
+                                    <Style>
+                                        <Setter Property="ItemsControl.Visibility" Value="Collapsed"/>
+                                        <Setter Property="ItemsControl.Margin" Value="80,0,0,70"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ElementName=Id, Path=Opacity}" Value="1">
+                                                <DataTrigger.EnterActions>
+                                                    <BeginStoryboard>
+                                                        <Storyboard>
+                                                            <DoubleAnimation BeginTime="0:0:1.1" Duration="0:0:0.5" From="0" Storyboard.TargetProperty="Opacity" To="1"/>
+                                                        </Storyboard>
+                                                    </BeginStoryboard>
+                                                </DataTrigger.EnterActions>
+                                                <DataTrigger.ExitActions>
+                                                    <BeginStoryboard>
+                                                        <Storyboard>
+                                                            <DoubleAnimation Duration="0:0:0" From="1" Storyboard.TargetProperty="Opacity" To="0"/>
+                                                        </Storyboard>
+                                                    </BeginStoryboard>
+                                                </DataTrigger.ExitActions>
+                                            </DataTrigger>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <Condition Binding="{Binding ElementName=SwitchLayoutButton, Path=Visibility}" Value="Visible"/>
+                                                    <Condition Binding="{Binding ElementName=SwitchLayoutButton, Path=IsChecked}" Value="True"/>
+                                                    <Condition Binding="{Binding ElementName=ChangeViewButton, Path=IsChecked}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="ItemsControl.Visibility" Value="Visible"/>
+                                                <Setter Property="ItemsControl.Margin" Value="80,0,0,70"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </StackPanel.Style>
+                                <StackPanel HorizontalAlignment="Left" Margin="0,0,0,0" Orientation="Horizontal">
+                                    <!--Install-->
+                                    <ButtonEx Content="{DynamicResource LOCInstallGame}" Height="60" Margin="0,0,20,0" MinWidth="240" Style="{DynamicResource ButtonAlt}" x:Name="PART_ButtonInstall"/>
+                                    <TextBlock FontFamily="{StaticResource FontIcoFont}" FontSize="30" HorizontalAlignment="Center" Margin="-440,0,0,3" Text="" TextAlignment="Center" VerticalAlignment="Center">
+                                        <TextBlock.Style>
+                                            <Style BasedOn="{StaticResource TextBlockBaseStyle}" TargetType="TextBlock">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding SelectedGame.IsInstalled}" Value="False">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding ElementName=PART_ButtonInstall, Path=IsFocused}" Value="True">
+                                                        <Setter Property="Foreground" Value="#FF000000"/>
+                                                        <Setter Property="Opacity" Value="0.8"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding ElementName=PART_ButtonInstall, Path=IsMouseOver}" Value="True">
+                                                        <Setter Property="Foreground" Value="#FF000000"/>
+                                                        <Setter Property="Opacity" Value="0.8"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                    <!--Play-->
+                                    <ButtonEx Content="{DynamicResource LOCPlayGame}" Height="60" Margin="0,0,20,0" MinWidth="240" Style="{DynamicResource ButtonAlt}" x:Name="PART_ButtonPlay"/>
+                                    <TextBlock FontFamily="{StaticResource FontIcoFont}" FontSize="34" HorizontalAlignment="Center" Margin="-440,0,0,0" Text="" TextAlignment="Center" VerticalAlignment="Center">
+                                        <TextBlock.Style>
+                                            <Style BasedOn="{StaticResource TextBlockBaseStyle}" TargetType="TextBlock">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding SelectedGame.IsInstalled}" Value="True">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding ElementName=PART_ButtonPlay, Path=IsFocused}" Value="True">
+                                                        <Setter Property="Foreground" Value="#FF000000"/>
+                                                        <Setter Property="Opacity" Value="0.8"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding ElementName=PART_ButtonPlay, Path=IsMouseOver}" Value="True">
+                                                        <Setter Property="Foreground" Value="#FF000000"/>
+                                                        <Setter Property="Opacity" Value="0.8"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                    <!--Details-->
+                                    <ButtonEx Height="60" Margin="0,0,20,0" Style="{DynamicResource GameOptionsButton}" Width="60" x:Name="PART_ButtonDetails"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <Grid FocusVisualStyle="{x:Null}" Grid.Row="1" Grid.RowSpan="2" x:Name="ListBoxGrid">
+                                <Grid.Style>
+                                    <Style>
+                                        <Setter Property="ItemsControl.Margin" Value="0,0,0,0"/>
+                                        <Setter Property="ItemsControl.Opacity" Value="0"/>
+                                        <Setter Property="ItemsControl.Width" Value="{Binding ActualWidth, ElementName=PART_ViewHost}"/>
+                                        <Setter Property="ItemsControl.VerticalAlignment" Value="Bottom"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ElementName=PART_ViewHost, Path=Visibility}" Value="Visible">
+                                                <DataTrigger.EnterActions>
+                                                    <BeginStoryboard>
+                                                        <Storyboard>
+                                                            <DoubleAnimation BeginTime="0:0:0.5" Duration="0:0:0.5" From="0" Storyboard.TargetProperty="Opacity" To="1"/>
+                                                        </Storyboard>
+                                                    </BeginStoryboard>
+                                                </DataTrigger.EnterActions>
+                                            </DataTrigger>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <Condition Binding="{Binding ElementName=SwitchLayoutButton, Path=Visibility}" Value="Visible"/>
+                                                    <Condition Binding="{Binding ElementName=SwitchLayoutButton, Path=IsChecked}" Value="True"/>
+                                                    <Condition Binding="{Binding ElementName=ChangeViewButton, Path=IsChecked}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="ItemsControl.VerticalAlignment" Value="Top"/>
+                                            </MultiDataTrigger>
+                                            <DataTrigger Binding="{Binding Items.Count, ElementName=PART_ListGameItems}" Value="0">
+                                                <Setter Property="ItemsControl.Height" Value="0"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Grid.Style>
+                                <Border Background="#00000000" x:Name="ListBoxBorder">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                            <Style.Triggers>
+                                                <MultiDataTrigger>
+                                                    <MultiDataTrigger.Conditions>
+                                                        <Condition Binding="{Binding ElementName=ChangeViewButton, Path=IsChecked}" Value="False"/>
+                                                    </MultiDataTrigger.Conditions>
+                                                    <Setter Property="Border.OpacityMask">
+                                                        <Setter.Value>
+                                                            <LinearGradientBrush EndPoint="0,0.1" StartPoint="0,0">
+                                                                <GradientStop Color="#00000000" Offset="0"/>
+                                                                <GradientStop Color="#FF000000" Offset="1"/>
+                                                            </LinearGradientBrush>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                </MultiDataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <Border Background="#00000000" x:Name="ListBoxBorderAlt">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers/>
+                                            </Style>
+                                        </Border.Style>
+                                        <VirtualizingStackPanel VirtualizationMode="Recycling" Width="Auto">
+                                            <VirtualizingStackPanel.Style>
+                                                <Style>
+                                                    <Setter Property="ItemsControl.MaxHeight" Value="480"/>
+                                                    <Style.Triggers/>
+                                                </Style>
+                                            </VirtualizingStackPanel.Style>
+                                            <ListBoxEx Background="#00000000" BorderThickness="0" FocusVisualStyle="{x:Null}" KeyboardNavigation.DirectionalNavigation="Once" ScrollViewer.HorizontalScrollBarVisibility="Hidden" ScrollViewer.VerticalScrollBarVisibility="Hidden" VirtualizingPanel.IsVirtualizing="True" VirtualizingStackPanel.VirtualizationMode="Recycling" x:Name="PART_ListGameItems">
+                                                <ListBoxEx.Style>
+                                                    <Style>
+                                                        <Setter Property="ItemsControl.MaxHeight" Value="480"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding ElementName=ChangeViewButton, Path=IsChecked}" Value="True">
+                                                                <Setter Property="ItemsControl.MaxHeight" Value="460"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </ListBoxEx.Style>
+                                                <ListBoxEx.ItemContainerStyle>
+                                                    <Style TargetType="ListBoxItem">
+                                                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                                    </Style>
+                                                </ListBoxEx.ItemContainerStyle>
+                                            </ListBoxEx>
+                                        </VirtualizingStackPanel>
+                                    </Border>
+                                </Border>
+                            </Grid>
+                            <StackPanel Grid.Row="0" Panel.ZIndex="1">
+                                <StackPanel.Style>
+                                    <Style>
+                                        <Setter Property="ItemsControl.Margin" Value="12.5,0,0,30"/>
+                                        <Setter Property="ItemsControl.HorizontalAlignment" Value="Center"/>
+                                        <Setter Property="ItemsControl.VerticalAlignment" Value="Bottom"/>
+                                        <Setter Property="ItemsControl.Visibility" Value="Visible"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ElementName=PART_ElemGameDetails, Path=Visibility}" Value="Visible">
+                                                <Setter Property="ItemsControl.Visibility" Value="Collapsed"/>
+                                            </DataTrigger>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <Condition Binding="{Binding ElementName=SwitchLayoutButton, Path=IsChecked}" Value="True"/>
+                                                    <Condition Binding="{Binding ElementName=ChangeViewButton, Path=IsChecked}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="ItemsControl.Visibility" Value="Collapsed"/>
+                                            </MultiDataTrigger>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <Condition Binding="{Binding ElementName=ALTItemsFilterPresets, Path=Visibility}" Value="Visible"/>
+                                                    <Condition Binding="{Binding Items.Count, ElementName=PART_ListGameItems}" Value="0"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="ItemsControl.Visibility" Value="Collapsed"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </StackPanel.Style>
+                                <FilterPresetSelector FocusVisualStyle="{x:Null}" x:Name="ItemsFilterPresets"/>
+                            </StackPanel>
+                            <StackPanel Background="#AA000000" Grid.RowSpan="3" HorizontalAlignment="Stretch" Panel.ZIndex="1" VerticalAlignment="Stretch">
+                                <StackPanel.Style>
+                                    <Style>
+                                        <Setter Property="ItemsControl.Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ElementName=PART_ElemFilters, Path=Visibility}" Value="Visible">
+                                                <Setter Property="ItemsControl.Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding ElementName=PART_ElemFiltersAdditional, Path=Visibility}" Value="Visible">
+                                                <Setter Property="ItemsControl.Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </StackPanel.Style>
+                            </StackPanel>
+                            <TextBlock FontSize="40" Grid.RowSpan="3" HorizontalAlignment="Center" Text="{DynamicResource LOCNoGamesFound}" TextAlignment="Center" VerticalAlignment="Center">
+                                <TextBlock.Style>
+                                    <Style BasedOn="{StaticResource TextBlockBaseStyle}" TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Setter Property="Opacity" Value="0"/>
+                                        <Setter Property="Margin" Value="0,0,0,0"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ElementName=PART_ViewHost, Path=Opacity}" Value="1">
+                                                <DataTrigger.EnterActions>
+                                                    <BeginStoryboard>
+                                                        <Storyboard>
+                                                            <DoubleAnimation BeginTime="0:0:0.5" Duration="0:0:0.5" From="0" Storyboard.TargetProperty="Opacity" To="1"/>
+                                                        </Storyboard>
+                                                    </BeginStoryboard>
+                                                </DataTrigger.EnterActions>
+                                                <DataTrigger.ExitActions>
+                                                    <BeginStoryboard>
+                                                        <Storyboard>
+                                                            <DoubleAnimation Duration="0:0:0" From="0" Storyboard.TargetProperty="Opacity" To="0"/>
+                                                        </Storyboard>
+                                                    </BeginStoryboard>
+                                                </DataTrigger.ExitActions>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Items.Count, ElementName=PART_ListGameItems}" Value="0">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <Border Background="{DynamicResource StaticBorderBrushAltV2}" CornerRadius="10" Grid.Column="5" Grid.RowSpan="3" Height="50" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+                                <Border.Style>
+                                    <Style>
+                                        <Setter Property="ItemsControl.Margin" Value="0,0,20,40"/>
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <Condition Binding="{Binding ElementName=SwitchLayoutButton, Path=Visibility}" Value="Visible"/>
+                                                    <Condition Binding="{Binding ElementName=SwitchLayoutButton, Path=IsChecked}" Value="True"/>
+                                                    <Condition Binding="{Binding ElementName=ChangeViewButton, Path=IsChecked}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="ItemsControl.Margin" Value="0,0,20,110"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <StackPanel Grid.Column="3" Orientation="Horizontal" Panel.ZIndex="1" VerticalAlignment="Center" x:Name="PART_ElemProgressIndicator">
+                                    <TextBlock FontSize="20" Margin="15,0,15,0" Style="{DynamicResource TextBlockBaseStyle}" VerticalAlignment="Center" x:Name="PART_TextProgressTooltip">
+                                        <TextBlock.Effect>
+                                            <DropShadowEffect BlurRadius="0" Color="Black" Opacity="0.8" RenderingBias="Quality" ShadowDepth="1"/>
+                                        </TextBlock.Effect>
+                                    </TextBlock>
+                                    <ContentControl Focusable="False" Height="38" Margin="10,0,15,0" Style="{DynamicResource ProgressIndicator}" VerticalAlignment="Center" Width="38"/>
+                                </StackPanel>
+                            </Border>
+                            <Grid Background="#00000000" Grid.Row="2" Height="Auto">
+                                <Grid.Style>
+                                    <Style>
+                                        <Setter Property="ItemsControl.Opacity" Value="1"/>
+                                        <Style.Triggers/>
+                                    </Style>
+                                </Grid.Style>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="20"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="100"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.ColumnSpan="5" Panel.ZIndex="1">
+                                    <StackPanel.Style>
+                                        <Style>
+                                            <Setter Property="ItemsControl.Margin" Value="12.5,0,0,30"/>
+                                            <Setter Property="ItemsControl.HorizontalAlignment" Value="Center"/>
+                                            <Setter Property="ItemsControl.VerticalAlignment" Value="Bottom"/>
+                                            <Setter Property="ItemsControl.Visibility" Value="Hidden"/>
+                                            <Style.Triggers>
+                                                <MultiDataTrigger>
+                                                    <MultiDataTrigger.Conditions>
+                                                        <Condition Binding="{Binding ElementName=SwitchLayoutButton, Path=IsChecked}" Value="True"/>
+                                                        <Condition Binding="{Binding ElementName=ChangeViewButton, Path=IsChecked}" Value="True"/>
+                                                    </MultiDataTrigger.Conditions>
+                                                    <Setter Property="ItemsControl.Visibility" Value="Visible"/>
+                                                </MultiDataTrigger>
+                                                <DataTrigger Binding="{Binding Items.Count, ElementName=PART_ListGameItems}" Value="0">
+                                                    <Setter Property="ItemsControl.Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding ElementName=PART_ElemGameDetails, Path=Visibility}" Value="Visible">
+                                                    <Setter Property="ItemsControl.Visibility" Value="Collapsed"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </StackPanel.Style>
+                                    <FilterPresetSelector FocusVisualStyle="{x:Null}" x:Name="ALTItemsFilterPresets"/>
+                                </StackPanel>
+                                <StackPanel Grid.ColumnSpan="2" HorizontalAlignment="Stretch" Margin="70,20,0,0" Orientation="Horizontal" Panel.ZIndex="1" VerticalAlignment="Center" x:Name="PART_ElemSearchActive">
+                                    <TextBlock FontSize="18" Style="{DynamicResource TextBlockBaseStyle}" Text="{DynamicResource LOCGameListSearchResultsS}" TextAlignment="Center"/>
+                                    <TextBlock FontSize="18" Foreground="White" Margin="5,0,0,0" Style="{DynamicResource TextBlockBaseStyle}" Text="{Binding AppSettings.Fullscreen.FilterSettings.NameE}" TextAlignment="Center"/>
+                                    <StackPanel.Effect>
+                                        <DropShadowEffect BlurRadius="0" Color="Black" Opacity="0.8" RenderingBias="Quality" ShadowDepth="1"/>
+                                    </StackPanel.Effect>
+                                </StackPanel>
+                                <TextBlock FontSize="18" Grid.ColumnSpan="2" HorizontalAlignment="Stretch" Margin="70,50,0,0" Panel.ZIndex="1" Style="{DynamicResource TextBlockBaseStyle}" Text="{DynamicResource LOCGameListExtraFilteredD}" TextAlignment="Center" VerticalAlignment="Top" x:Name="PART_ElemExtraFilterActive">
+                                    <TextBlock.Effect>
+                                        <DropShadowEffect BlurRadius="0" Color="Black" Opacity="0.8" RenderingBias="Quality" ShadowDepth="1"/>
+                                    </TextBlock.Effect>
+                                </TextBlock>
+                            </Grid>
+                        </Grid>
+                        <TextBlock FontFamily="Lato" FontSize="26" Foreground="#00000000" HorizontalAlignment="Right" Margin="0,0,42,0" Text="{Binding SelectedGame.Id, NotifyOnTargetUpdated=True}" VerticalAlignment="Bottom" x:Name="Id">
+                            <TextBlock.Triggers>
+                                <EventTrigger RoutedEvent="Binding.TargetUpdated">
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Duration="0:0:0" Storyboard.TargetProperty="Opacity" To="0"/>
+                                            <DoubleAnimation BeginTime="0:0:0" Duration="0:0:0.1" From="0" Storyboard.TargetProperty="Opacity" To="1"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </EventTrigger>
+                            </TextBlock.Triggers>
+                            <TextBlock.Style>
+                                <Style BasedOn="{StaticResource TextBlockBaseStyle}" TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers/>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <TextBlock FontFamily="Lato" FontSize="26" Foreground="#00000000" HorizontalAlignment="Right" Margin="0,0,42,0" Text="{Binding SelectedGame.Id, NotifyOnTargetUpdated=True}" VerticalAlignment="Bottom" x:Name="LogoTrigger">
+                            <TextBlock.Triggers>
+                                <EventTrigger RoutedEvent="Binding.TargetUpdated">
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Duration="0:0:0" Storyboard.TargetProperty="Opacity" To="0"/>
+                                            <DoubleAnimation BeginTime="0:0:0.3" Duration="0:0:0" From="0" Storyboard.TargetProperty="Opacity" To="1"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </EventTrigger>
+                            </TextBlock.Triggers>
+                            <TextBlock.Style>
+                                <Style BasedOn="{StaticResource TextBlockBaseStyle}" TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers/>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <Border Panel.ZIndex="1" RenderOptions.BitmapScalingMode="Fant" x:Name="FiltersOverlay">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Setter Property="Opacity" Value="1"/>
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Setter Property="Width" Value="{Binding ActualWidth, ElementName=PART_ViewHost}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ElementName=PART_ElemFilters, Path=Visibility}" Value="Visible">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding ElementName=PART_ElemFiltersAdditional, Path=Visibility}" Value="Visible">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding ElementName=PART_ContentFilterItems, Path=Visibility}" Value="Visible">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <Border.Background>
+                                <ImageBrush ImageSource="{ThemeFile 'Images/FiltersOverlay.png'}" Stretch="Fill"/>
+                            </Border.Background>
+                        </Border>
+                        <Grid HorizontalAlignment="Left" Panel.ZIndex="1" x:Name="FiltersGrid">
+                            <Filters Focusable="False" KeyboardNavigation.DirectionalNavigation="Cycle" KeyboardNavigation.TabNavigation="Cycle" Margin="0,0,0,0" x:Name="PART_ElemFilters"/>
+                            <FiltersAdditional Focusable="False" KeyboardNavigation.DirectionalNavigation="Cycle" KeyboardNavigation.TabNavigation="Cycle" Margin="0,0,0,0" x:Name="PART_ElemFiltersAdditional"/>
+                            <ContentControl Focusable="False" KeyboardNavigation.DirectionalNavigation="Cycle" KeyboardNavigation.TabNavigation="Cycle" Margin="0,0,0,0" x:Name="PART_ContentFilterItems"/>
+                        </Grid>
+                        <Border Background="#AA000000" x:Name="FiltersBorder">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Setter Property="Width" Value="{Binding ActualWidth, ElementName=PART_ViewHost}"/>
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ElementName=PART_ContentFilterItems, Path=Visibility}" Value="Visible">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                        </Border>
+                        <GameDetails Grid.RowSpan="3" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" x:Name="PART_ElemGameDetails"/>
+                        <GameStatus Grid.RowSpan="3" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" x:Name="PART_ElemGameStatus"/>
+                        <CheckBoxEx Focusable="False" Height="60" IsChecked="{Settings Fullscreen.EnableMainBackgroundImage, Mode=TwoWay}" Margin="0,0,0,0" Style="{DynamicResource MainBackgroundImageButton}" Visibility="Hidden" Width="60" x:Name="MainBackgroundImageButton"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>
