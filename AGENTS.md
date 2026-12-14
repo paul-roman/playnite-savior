@@ -26,9 +26,14 @@ Playnite loads its default fullscreen theme before this one. Keep every key that
 
 The theme ships Lato 2.0 (Regular, Semibold, Bold) in `Fonts/`, under the SIL Open Font License (`Fonts/OFL.txt`). Google Fonts' Lato 1 has no Semibold weight: keep Lato 2.0 from latofonts.com.
 
-On an element, reference the font with `FontFamily="{ThemeFileBinding Source=Lato, PathFormat='Fonts/#Lato', FallbackValue=Lato}"`. Do not use `FontFamily="Lato"`: it works only when Lato is installed on the PC.
+Inside a `ControlTemplate` or `DataTemplate`, reference the font with `FontFamily="{ThemeFileBinding Source=Lato, PathFormat='Fonts/#Lato', FallbackValue=Lato}"`. Do not use `FontFamily="Lato"`: it works only when Lato is installed on the PC.
 
-Never put `ThemeFileBinding` or `ThemeFile` in a `Setter` value: Playnite returns the markup extension object itself, and Playnite crashes at startup (seen in 1.0.2). In a `Setter`, bind to the `LatoFontSource` resource instead: `Value="{Binding FontFamily, Source={StaticResource LatoFontSource}}"`. `LatoFontSource` is a `TextBlock` defined in each XAML file that needs it, because Playnite first loads each theme file alone to validate it, so a `StaticResource` cannot reach a key defined only in another theme file.
+Use `ThemeFile` and `ThemeFileBinding` only inside a template:
+
+- In a `Setter` value, Playnite returns the markup extension object itself, and Playnite crashes at startup (1.0.2).
+- On an element outside a template, for example a resource, Playnite applies the binding and then returns the `BindingExpression`, so WPF applies it twice and fails with "NonShareable ... has already been used". Playnite then rejects the theme and loads the default theme (1.0.3).
+
+In a `Setter`, use a standard WPF binding on the theme folder: `Value="{Binding DirectoryPath, Source={x:Static playnite:ThemeManager.CurrentTheme}, Converter={StaticResource LatoFontPathConverter}, FallbackValue=Lato}"`. `LatoFontPathConverter` is a `pconv:GenericTypeConverter` (`xmlns:pconv="clr-namespace:Playnite.Converters;assembly=Playnite"`) that formats the path as `{0}\Fonts\#Lato` and converts it only if that file exists. Define it in each XAML file that needs it: Playnite first loads each theme file alone to validate it, so a `StaticResource` cannot reach a key defined only in another theme file.
 
 How the path works: `ThemeFileBinding` builds the absolute path `<theme folder>\Fonts\#Lato` and converts it to a `FontFamily` only if a file exists at that exact path. The empty file `Fonts/#Lato` makes that check pass. WPF then reads the path as "the Lato family in the `Fonts` folder". Do not delete `Fonts/#Lato`.
 
