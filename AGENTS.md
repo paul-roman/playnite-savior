@@ -21,3 +21,17 @@ A Playnite theme package is a zip file with the `.pthm` extension, with `theme.y
 ## Resource keys
 
 Playnite loads its default fullscreen theme before this one. Keep every key that the default `Constants.xaml` defines, even when this theme does not reference it: Playnite can read these keys itself.
+
+## Fonts
+
+The theme ships Lato 2.0 (Regular, Semibold, Bold) in `Fonts/`, under the SIL Open Font License (`Fonts/OFL.txt`). Google Fonts' Lato 1 has no Semibold weight: keep Lato 2.0 from latofonts.com.
+
+Reference the font with `FontFamily="{ThemeFileBinding Source=Lato, PathFormat='Fonts/#Lato', FallbackValue=Lato}"`, also in `Setter` values. Do not use `FontFamily="Lato"`: it works only when Lato is installed on the PC.
+
+How it works: `ThemeFileBinding` builds the absolute path `<theme folder>\Fonts\#Lato` and converts it to a `FontFamily` only if a file exists at that exact path. The empty file `Fonts/#Lato` makes that check pass. WPF then reads the path as "the Lato family in the `Fonts` folder". Do not delete `Fonts/#Lato`. `{ThemeFile ...}` is not enough: in a `Setter`, it cannot tell that the target is a `FontFamily` and returns null.
+
+`HtmlTextView.HtmlFontFamily` takes an HTML font name, not a file, so it keeps `Lato`.
+
+## Playnite paths
+
+To build a path to Playnite user data, use `{x:Static playnite:PlaynitePaths.ConfigRootPath}` (`xmlns:playnite="clr-namespace:Playnite;assembly=Playnite"`). Never hardcode a user folder.

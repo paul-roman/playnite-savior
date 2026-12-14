@@ -43,7 +43,7 @@
     </Style>
     <Style TargetType="TextBlock" x:Key="ButtonTextBlockBaseStyle">
         <Setter Property="FontSize" Value="{DynamicResource FontSize}"/>
-        <Setter Property="FontFamily" Value="Lato"/>
+        <Setter Property="FontFamily" Value="{ThemeFileBinding Source=Lato, PathFormat='Fonts/#Lato', FallbackValue=Lato}"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
         <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
     </Style>

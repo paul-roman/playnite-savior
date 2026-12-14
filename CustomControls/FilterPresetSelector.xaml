@@ -41,7 +41,7 @@
 						</Image>
 						<Image HorizontalAlignment="Center" Margin="15" MaxHeight="35" MaxWidth="125" Opacity="0.8" RenderOptions.BitmapScalingMode="Fant" RenderTransformOrigin="0.5,0.5" Source="{ThemeFileBinding Name, PathFormat='Icons/_FilterInverted/{0}.png'}" Stretch="Uniform" VerticalAlignment="Center" x:Name="FilterIconInverted"/>
 						<Viewbox MaxWidth="125" Stretch="Uniform" StretchDirection="DownOnly">
-							<TextBlock FontFamily="Lato" FontSize="28" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" Margin="0,0,3,0" Padding="20" Text="{Binding Name}" VerticalAlignment="Center" x:Name="TextContent">
+							<TextBlock FontFamily="{ThemeFileBinding Source=Lato, PathFormat='Fonts/#Lato', FallbackValue=Lato}" FontSize="28" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" Margin="0,0,3,0" Padding="20" Text="{Binding Name}" VerticalAlignment="Center" x:Name="TextContent">
 								<TextBlock.Style>
 									<Style TargetType="TextBlock">
 										<Setter Property="Visibility" Value="Collapsed"/>
@@ -69,7 +69,7 @@
 							</TextBlock>
 						</Viewbox>
 						<Viewbox MaxWidth="125" Stretch="Uniform" StretchDirection="DownOnly">
-							<TextBlock FontFamily="Lato" FontSize="28" FontWeight="Bold" Foreground="Black" HorizontalAlignment="Center" Margin="0,0,3,0" Padding="20" Text="{Binding Name}" VerticalAlignment="Center" x:Name="TextContentInverted">
+							<TextBlock FontFamily="{ThemeFileBinding Source=Lato, PathFormat='Fonts/#Lato', FallbackValue=Lato}" FontSize="28" FontWeight="Bold" Foreground="Black" HorizontalAlignment="Center" Margin="0,0,3,0" Padding="20" Text="{Binding Name}" VerticalAlignment="Center" x:Name="TextContentInverted">
 								<TextBlock.Style>
 									<Style TargetType="TextBlock">
 										<Setter Property="Visibility" Value="Collapsed"/>
