@@ -1,0 +1,7 @@
+# Playnite runs on Windows: check out text files with CRLF.
+* text=auto eol=crlf
+
+*.png binary
+*.jpg binary
+*.wav binary
+*.mp3 binary
