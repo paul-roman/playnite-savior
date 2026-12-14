@@ -26,9 +26,11 @@ Playnite loads its default fullscreen theme before this one. Keep every key that
 
 The theme ships Lato 2.0 (Regular, Semibold, Bold) in `Fonts/`, under the SIL Open Font License (`Fonts/OFL.txt`). Google Fonts' Lato 1 has no Semibold weight: keep Lato 2.0 from latofonts.com.
 
-Reference the font with `FontFamily="{ThemeFileBinding Source=Lato, PathFormat='Fonts/#Lato', FallbackValue=Lato}"`, also in `Setter` values. Do not use `FontFamily="Lato"`: it works only when Lato is installed on the PC.
+On an element, reference the font with `FontFamily="{ThemeFileBinding Source=Lato, PathFormat='Fonts/#Lato', FallbackValue=Lato}"`. Do not use `FontFamily="Lato"`: it works only when Lato is installed on the PC.
 
-How it works: `ThemeFileBinding` builds the absolute path `<theme folder>\Fonts\#Lato` and converts it to a `FontFamily` only if a file exists at that exact path. The empty file `Fonts/#Lato` makes that check pass. WPF then reads the path as "the Lato family in the `Fonts` folder". Do not delete `Fonts/#Lato`. `{ThemeFile ...}` is not enough: in a `Setter`, it cannot tell that the target is a `FontFamily` and returns null.
+Never put `ThemeFileBinding` or `ThemeFile` in a `Setter` value: Playnite returns the markup extension object itself, and Playnite crashes at startup (seen in 1.0.2). In a `Setter`, bind to the `LatoFontSource` resource instead: `Value="{Binding FontFamily, Source={StaticResource LatoFontSource}}"`. `LatoFontSource` is a `TextBlock` defined in each XAML file that needs it, because Playnite first loads each theme file alone to validate it, so a `StaticResource` cannot reach a key defined only in another theme file.
+
+How the path works: `ThemeFileBinding` builds the absolute path `<theme folder>\Fonts\#Lato` and converts it to a `FontFamily` only if a file exists at that exact path. The empty file `Fonts/#Lato` makes that check pass. WPF then reads the path as "the Lato family in the `Fonts` folder". Do not delete `Fonts/#Lato`.
 
 `HtmlTextView.HtmlFontFamily` takes an HTML font name, not a file, so it keeps `Lato`.
 

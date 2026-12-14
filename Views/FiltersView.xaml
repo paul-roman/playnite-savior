@@ -88,10 +88,12 @@
         <Setter Property="Margin" Value="20,0,15,0"/>
         <Setter Property="Height" Value="55"/>
     </Style>
+    <!-- Holds the bundled Lato font. ThemeFileBinding cannot be a Setter value, so Setters bind to this FontFamily. Defined in each file that needs it: a StaticResource cannot reach another theme file while Playnite validates the theme. -->
+    <TextBlock FontFamily="{ThemeFileBinding Source=Lato, PathFormat='Fonts/#Lato', FallbackValue=Lato}" x:Key="LatoFontSource"/>
     <Style BasedOn="{StaticResource TextBlockBaseStyle}" TargetType="TextBlock" x:Key="FilterPanelText">
         <Setter Property="Margin" Value="35,20,15,5"/>
         <Setter Property="FontSize" Value="24"/>
-        <Setter Property="FontFamily" Value="{ThemeFileBinding Source=Lato, PathFormat='Fonts/#Lato', FallbackValue=Lato}"/>
+        <Setter Property="FontFamily" Value="{Binding FontFamily, Source={StaticResource LatoFontSource}}"/>
         <Setter Property="FontWeight" Value="Bold"/>
     </Style>
     <Style BasedOn="{StaticResource {x:Type ButtonEx}}" TargetType="ButtonEx" x:Key="FilterPanelFilterPresetActionButton">

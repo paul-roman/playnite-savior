@@ -41,9 +41,11 @@
         <Setter Property="FontFamily" Value="Segoe UI"/>
         <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
     </Style>
+    <!-- Holds the bundled Lato font. ThemeFileBinding cannot be a Setter value, so Setters bind to this FontFamily. Defined in each file that needs it: a StaticResource cannot reach another theme file while Playnite validates the theme. -->
+    <TextBlock FontFamily="{ThemeFileBinding Source=Lato, PathFormat='Fonts/#Lato', FallbackValue=Lato}" x:Key="LatoFontSource"/>
     <Style TargetType="TextBlock" x:Key="ButtonTextBlockBaseStyle">
         <Setter Property="FontSize" Value="{DynamicResource FontSize}"/>
-        <Setter Property="FontFamily" Value="{ThemeFileBinding Source=Lato, PathFormat='Fonts/#Lato', FallbackValue=Lato}"/>
+        <Setter Property="FontFamily" Value="{Binding FontFamily, Source={StaticResource LatoFontSource}}"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
         <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
     </Style>
