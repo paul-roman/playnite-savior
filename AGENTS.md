@@ -28,9 +28,9 @@ Playnite loads its default fullscreen theme before this one. Keep every key that
 
 ## Fonts
 
-Every text uses `FontFamily="{DynamicResource SaviorFontFamily}"`. `Constants.xaml` defines this resource: `Segoe UI Variable Text`, which comes with Windows 11, with `Segoe UI` as the fallback. To change the font, change only this resource. Icons use `Segoe MDL2 Assets`.
+Every text uses `FontFamily="{DynamicResource SaviorFontFamily}"`. `Constants.xaml` defines this resource: `Lato`, which must be installed on the PC, with `Segoe UI` as the fallback. To change the font, change only this resource. Icons use `Segoe MDL2 Assets`.
 
-The theme used Lato until 1.3.3. Bundling Lato in the theme was tried in 1.0.2 to 1.0.4 and abandoned: it caused a startup crash, then a theme load error, then odd behavior. Do not bundle fonts again unless the user asks.
+Bundling Lato in the theme was tried in 1.0.2 to 1.0.4 and abandoned: it caused a startup crash, then a theme load error, then odd behavior. Do not bundle fonts again unless the user asks.
 
 Use `ThemeFile` and `ThemeFileBinding` only inside a `ControlTemplate` or `DataTemplate`. In a `Setter` value, Playnite returns the markup extension object itself and crashes at startup. On an element outside a template, WPF applies the binding twice and Playnite rejects the theme ("NonShareable ... has already been used").
 

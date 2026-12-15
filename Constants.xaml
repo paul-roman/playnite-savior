@@ -26,8 +26,8 @@
     <SolidColorBrush Color="{DynamicResource ControlBackgroundColorLight}" x:Key="ControlBackgroundLightBrush"/>
     <SolidColorBrush Color="{DynamicResource ControlBackgroundColorDark}" x:Key="ControlBackgroundDarkBrush"/>
     <SolidColorBrush Color="{DynamicResource SelectionLightColor}" x:Key="SelectionLightBrush"/>
-    <!-- Font of every text of the theme. Segoe UI Variable comes with Windows 11; Segoe UI is the fallback on Windows 10. -->
-    <FontFamily x:Key="SaviorFontFamily">Segoe UI Variable Text, Segoe UI</FontFamily>
+    <!-- Font of every text of the theme. Lato must be installed on the PC (Lato 2.0, with Semibold); Segoe UI is the fallback. -->
+    <FontFamily x:Key="SaviorFontFamily">Lato, Segoe UI</FontFamily>
     <SolidColorBrush Color="{DynamicResource OverlayColor}" x:Key="OverlayBrush"/>
     <SolidColorBrush Color="{DynamicResource ControlBackgroundColorDark}" x:Key="CheckBoxCheckMarkBkBrush"/>
     <sys:Double x:Key="FontSizeSmall">20</sys:Double>

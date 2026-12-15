@@ -14,7 +14,7 @@ Savior is based on a theme by **Ryan Guest**. The original theme is no longer av
 
 ## Requirements
 
-The theme uses Segoe UI Variable, the Windows 11 font. On Windows 10, it uses Segoe UI instead. No font to install.
+The theme uses the [Lato](https://www.latofonts.com) font. Install Lato 2.0 on Windows, with its Semibold weight, or Windows shows Segoe UI instead.
 
 ## Recommended extensions
 
