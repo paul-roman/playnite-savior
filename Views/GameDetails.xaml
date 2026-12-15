@@ -260,7 +260,7 @@
                                                 <TextBlock FontFamily="Lato" FontSize="20" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text="{Binding Publishers[0].Name}" x:Name="GDPublisherText"/>
                                             </StackPanel>
                                         </StackPanel>
-                                        <!-- Year, critic score, genres, status, favorite -->
+                                        <!-- Year, critic score, genres, status (primary chip: pale white fill, dark text), favorite -->
                                         <WrapPanel Margin="0,8,0,0" MaxWidth="900" Orientation="Horizontal">
                                             <Border BorderBrush="#73FFFFFF" BorderThickness="1" CornerRadius="15" Margin="0,0,8,6" Padding="12,2,12,4">
                                                 <StackPanel Orientation="Horizontal">
@@ -301,7 +301,7 @@
                                                     </DataTemplate>
                                                 </ItemsControl.ItemTemplate>
                                             </ItemsControl>
-                                            <Border BorderBrush="#73FFFFFF" BorderThickness="1" CornerRadius="15" Margin="0,0,8,6" Padding="12,2,12,4">
+                                            <Border Background="#E0FFFFFF" BorderBrush="Transparent" BorderThickness="1" CornerRadius="15" Margin="0,0,8,6" Padding="12,2,12,4">
                                                 <Border.Style>
                                                     <Style>
                                                         <Style.Triggers>
@@ -312,8 +312,8 @@
                                                     </Style>
                                                 </Border.Style>
                                                 <StackPanel Orientation="Horizontal">
-                                                    <Ellipse Fill="#E6FFFFFF" Height="6" Margin="0,2,8,0" VerticalAlignment="Center" Width="6"/>
-                                                    <TextBlock FontFamily="Lato" FontSize="17" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text="{Binding CompletionStatus.Name}"/>
+                                                    <Ellipse Fill="#CC2A2A2E" Height="6" Margin="0,2,8,0" VerticalAlignment="Center" Width="6"/>
+                                                    <TextBlock FontFamily="Lato" FontSize="17" Foreground="#CC2A2A2E" VerticalAlignment="Center" Text="{Binding CompletionStatus.Name}"/>
                                                 </StackPanel>
                                             </Border>
                                             <Border BorderBrush="#73FFFFFF" BorderThickness="1" CornerRadius="15" Margin="0,0,8,6" Padding="12,2,12,4">
@@ -332,12 +332,12 @@
                                                 </StackPanel>
                                             </Border>
                                         </WrapPanel>
-                                        <!-- Play time, last played, install size, achievements -->
+                                        <!-- Play time (primary chip), last played, install size, achievements. Icons from Segoe MDL2 Assets: clock, calendar, hard drive. -->
                                         <WrapPanel Margin="0" MaxWidth="900" Orientation="Horizontal">
-                                            <Border BorderBrush="#73FFFFFF" BorderThickness="1" CornerRadius="15" Margin="0,0,8,6" Padding="12,2,12,4">
+                                            <Border Background="#E0FFFFFF" BorderBrush="Transparent" BorderThickness="1" CornerRadius="15" Margin="0,0,8,6" Padding="12,2,12,4">
                                                 <StackPanel Orientation="Horizontal">
-                                                    <TextBlock FontFamily="Lato" FontSize="17" Foreground="#99FFFFFF" Margin="0,0,7,0" VerticalAlignment="Center" Text="{DynamicResource LOCSaviorPlayed}"/>
-                                                    <TextBlock FontFamily="Lato" FontSize="17" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text="{Binding Playtime, Converter={StaticResource PlayTimeToStringConverter}}"/>
+                                                    <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="15" Foreground="#CC2A2A2E" Margin="0,1,8,0" Text="&#xE823;" VerticalAlignment="Center"/>
+                                                    <TextBlock FontFamily="Lato" FontSize="17" Foreground="#CC2A2A2E" VerticalAlignment="Center" Text="{Binding Playtime, Converter={StaticResource PlayTimeToStringConverter}}"/>
                                                 </StackPanel>
                                             </Border>
                                             <Border BorderBrush="#73FFFFFF" BorderThickness="1" CornerRadius="15" Margin="0,0,8,6" Padding="12,2,12,4">
@@ -351,7 +351,7 @@
                                                     </Style>
                                                 </Border.Style>
                                                 <StackPanel Orientation="Horizontal">
-                                                    <TextBlock FontFamily="Lato" FontSize="17" Foreground="#99FFFFFF" Margin="0,0,7,0" VerticalAlignment="Center" Text="{DynamicResource LOCSaviorLastPlayed}"/>
+                                                    <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="15" Foreground="#99FFFFFF" Margin="0,1,8,0" Text="&#xE787;" VerticalAlignment="Center"/>
                                                     <TextBlock FontFamily="Lato" FontSize="17" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text="{Binding LastActivity, Converter={StaticResource DateTimeToLastPlayedConverter}}"/>
                                                 </StackPanel>
                                             </Border>
@@ -366,7 +366,7 @@
                                                     </Style>
                                                 </Border.Style>
                                                 <StackPanel Orientation="Horizontal">
-                                                    <TextBlock FontFamily="Lato" FontSize="17" Foreground="#99FFFFFF" Margin="0,0,7,0" VerticalAlignment="Center" Text="{DynamicResource LOCSaviorInstalled}"/>
+                                                    <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="15" Foreground="#99FFFFFF" Margin="0,1,8,0" Text="&#xEDA2;" VerticalAlignment="Center"/>
                                                     <TextBlock FontFamily="Lato" FontSize="17" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text="{Binding InstallSize, Converter={StaticResource NullableUlongBytesSizeToStringConverter}}"/>
                                                 </StackPanel>
                                             </Border>

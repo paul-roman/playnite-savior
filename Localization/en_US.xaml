@@ -25,9 +25,6 @@
     <sys:String x:Key="LOCSaviorGenreTactical">Tactical</sys:String>
     <sys:String x:Key="LOCSaviorGenreTurnBasedStrategyTBS">Turn-based strategy (TBS)</sys:String>
     <sys:String x:Key="LOCSaviorGenreVisualNovel">Visual Novel</sys:String>
-    <!-- Words around the play time, install size and achievements on the game details page -->
-    <sys:String x:Key="LOCSaviorPlayed">Played</sys:String>
-    <sys:String x:Key="LOCSaviorLastPlayed">Last played</sys:String>
-    <sys:String x:Key="LOCSaviorInstalled">Size</sys:String>
+    <!-- Label of the achievements chip on the game details page -->
     <sys:String x:Key="LOCSaviorAchievements">Achievements</sys:String>
 </ResourceDictionary>
