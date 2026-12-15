@@ -14,6 +14,10 @@ GitHub Actions never changes the version. Before you push a change to the theme 
 
 Do not increment the version for a push that changes only repository files (`.github/`, `AGENTS.md`, `.gitignore`, `.gitattributes`): no theme content changes, so no release is needed.
 
+### Betas
+
+A push to a branch `release/<name>` builds a beta: `Savior_<version>-<name>.pthm`, published as the GitHub pre-release `v<version>-<name>`. Each later push to the branch replaces the package and moves the tag. Increment `Version` on the branch to the version the change would get on `main`. To ship a beta, merge its branch into `main`: the build then creates the release `v<version>`.
+
 ## Packaging
 
 A Playnite theme package is a zip file with the `.pthm` extension, with `theme.yaml` at its root. The `.pext` extension is for Playnite extensions (plugins), not themes. The package excludes hidden files and `AGENTS.md`, `CLAUDE.md` and `README.md`.

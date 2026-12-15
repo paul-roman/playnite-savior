@@ -30,6 +30,8 @@ The theme works without these extensions, but some parts stay empty:
 
 Each push to `main` builds the theme package. When the `Version` field in `theme.yaml` has no release yet, the build publishes a new GitHub release. Increment `Version` before you push a change to the theme files.
 
+Each push to a `release/<name>` branch builds a beta, published as the pre-release `v<version>-<name>`.
+
 ## License
 
 The theme is released under the [MIT License](LICENSE).
