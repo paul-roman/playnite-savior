@@ -91,7 +91,7 @@
     <Style BasedOn="{StaticResource TextBlockBaseStyle}" TargetType="TextBlock" x:Key="FilterPanelText">
         <Setter Property="Margin" Value="35,20,15,5"/>
         <Setter Property="FontSize" Value="24"/>
-        <Setter Property="FontFamily" Value="Lato"/>
+        <Setter Property="FontFamily" Value="{DynamicResource SaviorFontFamily}"/>
         <Setter Property="FontWeight" Value="Bold"/>
     </Style>
     <Style BasedOn="{StaticResource {x:Type ButtonEx}}" TargetType="ButtonEx" x:Key="FilterPanelFilterPresetActionButton">

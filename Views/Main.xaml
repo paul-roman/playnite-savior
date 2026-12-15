@@ -619,7 +619,7 @@
                                         </Style.Triggers>
                                     </Style>
                                 </StackPanel.Style>
-                                <TextBlock FontFamily="Lato" FontSize="46" FontWeight="SemiBold" Foreground="White" MaxHeight="150" Text="{Binding SelectedGame.DisplayName, NotifyOnTargetUpdated=True}" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" VerticalAlignment="Center" x:Name="GameTitle">
+                                <TextBlock FontFamily="{DynamicResource SaviorFontFamily}" FontSize="46" FontWeight="SemiBold" Foreground="White" MaxHeight="150" Text="{Binding SelectedGame.DisplayName, NotifyOnTargetUpdated=True}" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" VerticalAlignment="Center" x:Name="GameTitle">
                                     <TextBlock.Style>
                                         <Style>
                                             <Setter Property="ItemsControl.Opacity" Value="0"/>
@@ -973,7 +973,7 @@
                                 </TextBlock>
                             </Grid>
                         </Grid>
-                        <TextBlock FontFamily="Lato" FontSize="26" Foreground="#00000000" HorizontalAlignment="Right" Margin="0,0,42,0" Text="{Binding SelectedGame.Id, NotifyOnTargetUpdated=True}" VerticalAlignment="Bottom" x:Name="Id">
+                        <TextBlock FontFamily="{DynamicResource SaviorFontFamily}" FontSize="26" Foreground="#00000000" HorizontalAlignment="Right" Margin="0,0,42,0" Text="{Binding SelectedGame.Id, NotifyOnTargetUpdated=True}" VerticalAlignment="Bottom" x:Name="Id">
                             <TextBlock.Triggers>
                                 <EventTrigger RoutedEvent="Binding.TargetUpdated">
                                     <BeginStoryboard>
@@ -990,7 +990,7 @@
                                 </Style>
                             </TextBlock.Style>
                         </TextBlock>
-                        <TextBlock FontFamily="Lato" FontSize="26" Foreground="#00000000" HorizontalAlignment="Right" Margin="0,0,42,0" Text="{Binding SelectedGame.Id, NotifyOnTargetUpdated=True}" VerticalAlignment="Bottom" x:Name="LogoTrigger">
+                        <TextBlock FontFamily="{DynamicResource SaviorFontFamily}" FontSize="26" Foreground="#00000000" HorizontalAlignment="Right" Margin="0,0,42,0" Text="{Binding SelectedGame.Id, NotifyOnTargetUpdated=True}" VerticalAlignment="Bottom" x:Name="LogoTrigger">
                             <TextBlock.Triggers>
                                 <EventTrigger RoutedEvent="Binding.TargetUpdated">
                                     <BeginStoryboard>

@@ -178,7 +178,7 @@
                             </StackPanel.Style>
                             <StackPanel Grid.Row="0" Height="Auto" HorizontalAlignment="Left" Margin="-2,0,0,0" x:Name="GDStack">
                                 <StackPanel>
-                                    <TextBlock FontFamily="Lato" FontSize="46" FontWeight="SemiBold" Foreground="White" MaxHeight="150" Text="{Binding DisplayName, NotifyOnTargetUpdated=True}" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" VerticalAlignment="Center" x:Name="GameTitle">
+                                    <TextBlock FontFamily="{DynamicResource SaviorFontFamily}" FontSize="46" FontWeight="SemiBold" Foreground="White" MaxHeight="150" Text="{Binding DisplayName, NotifyOnTargetUpdated=True}" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" VerticalAlignment="Center" x:Name="GameTitle">
                                         <TextBlock.Style>
                                             <Style>
                                                 <Setter Property="ItemsControl.Opacity" Value="0"/>
@@ -234,15 +234,15 @@
                                                     </Style.Triggers>
                                                 </Style>
                                             </StackPanel.Style>
-                                            <TextBlock FontFamily="Lato" FontSize="14" Foreground="#99FFFFFF" Text="{Binding Text, ElementName=GDSeriesLabelSource, Converter={pcon:StringToUpperCaseConverter}}" VerticalAlignment="Center"/>
+                                            <TextBlock FontFamily="{DynamicResource SaviorFontFamily}" FontSize="14" Foreground="#99FFFFFF" Text="{Binding Text, ElementName=GDSeriesLabelSource, Converter={pcon:StringToUpperCaseConverter}}" VerticalAlignment="Center"/>
                                             <TextBlock Text="{DynamicResource LOCSeriesLabel}" Visibility="Collapsed" x:Name="GDSeriesLabelSource"/>
-                                                                                        <TextBlock FontFamily="Lato" FontSize="14" FontWeight="SemiBold" Foreground="#D9FFFFFF" Margin="4,0,0,0" Text="{Binding Text, ElementName=GDSeriesText, Converter={pcon:StringToUpperCaseConverter}}" VerticalAlignment="Center"/>
+                                                                                        <TextBlock FontFamily="{DynamicResource SaviorFontFamily}" FontSize="14" FontWeight="SemiBold" Foreground="#D9FFFFFF" Margin="4,0,0,0" Text="{Binding Text, ElementName=GDSeriesText, Converter={pcon:StringToUpperCaseConverter}}" VerticalAlignment="Center"/>
                                             <TextBlock Text="{Binding Series[0].Name}" Visibility="Collapsed" x:Name="GDSeriesText"/>
                                         </StackPanel>
                                         <!-- Variant B: one chip style for every piece of information. Label in grey, value in white. -->
                                         <!-- Developer | publisher -->
                                         <StackPanel Orientation="Horizontal">
-                                            <TextBlock FontFamily="Lato" FontSize="20" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text="{Binding Developers[0].Name}"/>
+                                            <TextBlock FontFamily="{DynamicResource SaviorFontFamily}" FontSize="20" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text="{Binding Developers[0].Name}"/>
                                             <StackPanel Orientation="Horizontal">
                                                 <StackPanel.Style>
                                                     <Style>
@@ -256,15 +256,15 @@
                                                         </Style.Triggers>
                                                     </Style>
                                                 </StackPanel.Style>
-                                                <TextBlock FontFamily="Lato" FontSize="20" Foreground="#66FFFFFF" Margin="10,0,10,0" Text="|" VerticalAlignment="Center"/>
-                                                <TextBlock FontFamily="Lato" FontSize="20" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text="{Binding Publishers[0].Name}" x:Name="GDPublisherText"/>
+                                                <TextBlock FontFamily="{DynamicResource SaviorFontFamily}" FontSize="20" Foreground="#66FFFFFF" Margin="10,0,10,0" Text="|" VerticalAlignment="Center"/>
+                                                <TextBlock FontFamily="{DynamicResource SaviorFontFamily}" FontSize="20" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text="{Binding Publishers[0].Name}" x:Name="GDPublisherText"/>
                                             </StackPanel>
                                         </StackPanel>
                                         <!-- Year, critic score, genres, status (primary chip: pale white fill, dark text), favorite -->
                                         <WrapPanel Margin="0,16,0,0" MaxWidth="900" Orientation="Horizontal">
                                             <Border BorderBrush="#73FFFFFF" BorderThickness="1" CornerRadius="15" Margin="0,0,12,12" Padding="16,6,16,8">
                                                 <StackPanel Orientation="Horizontal">
-                                                    <TextBlock FontFamily="Lato" FontSize="17" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text="{Binding ReleaseYear}"/>
+                                                    <TextBlock FontFamily="{DynamicResource SaviorFontFamily}" FontSize="17" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text="{Binding ReleaseYear}"/>
                                                 </StackPanel>
                                             </Border>
                                             <Border BorderBrush="#73FFFFFF" BorderThickness="1" CornerRadius="15" Margin="0,0,12,12" Padding="16,6,16,8">
@@ -279,7 +279,7 @@
                                                 </Border.Style>
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="13" Foreground="#E6FFFFFF" Margin="0,1,6,0" Text="&#xE734;" VerticalAlignment="Center"/>
-                                                    <TextBlock FontFamily="Lato" FontSize="17" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text="{Binding CriticScore}"/>
+                                                    <TextBlock FontFamily="{DynamicResource SaviorFontFamily}" FontSize="17" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text="{Binding CriticScore}"/>
                                                 </StackPanel>
                                             </Border>
                                             <ItemsControl IsEnabled="False" IsTabStop="False" ItemsSource="{Binding Genres}">
@@ -291,7 +291,7 @@
                                                 <ItemsControl.ItemTemplate>
                                                     <DataTemplate>
                                                         <Border BorderBrush="#73FFFFFF" BorderThickness="1" CornerRadius="15" Margin="0,0,12,12" Padding="16,6,16,8">
-                                                            <TextBlock FontFamily="Lato" FontSize="17" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text="{Binding}" x:Name="GDGenreText"/>
+                                                            <TextBlock FontFamily="{DynamicResource SaviorFontFamily}" FontSize="17" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text="{Binding}" x:Name="GDGenreText"/>
                                                         </Border>
                                                         <DataTemplate.Triggers>
                                                             <DataTrigger Binding="{Binding ElementName=FeatureIconImage, Path=Source}" Value="{x:Null}">
@@ -313,7 +313,7 @@
                                                 </Border.Style>
                                                 <StackPanel Orientation="Horizontal">
                                                     <Ellipse Fill="#CC2A2A2E" Height="6" Margin="0,2,8,0" VerticalAlignment="Center" Width="6"/>
-                                                    <TextBlock FontFamily="Lato" FontSize="17" Foreground="#CC2A2A2E" VerticalAlignment="Center" Text="{Binding CompletionStatus.Name}"/>
+                                                    <TextBlock FontFamily="{DynamicResource SaviorFontFamily}" FontSize="17" Foreground="#CC2A2A2E" VerticalAlignment="Center" Text="{Binding CompletionStatus.Name}"/>
                                                 </StackPanel>
                                             </Border>
                                             <Border BorderBrush="#73FFFFFF" BorderThickness="1" CornerRadius="15" Margin="0,0,12,12" Padding="16,6,16,8">
@@ -337,7 +337,7 @@
                                             <Border Background="#C7FFFFFF" BorderBrush="Transparent" BorderThickness="1" CornerRadius="15" Margin="0,0,12,12" Padding="16,6,16,8">
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="15" Foreground="#CC2A2A2E" Margin="0,1,8,0" Text="&#xE823;" VerticalAlignment="Center"/>
-                                                    <TextBlock FontFamily="Lato" FontSize="17" Foreground="#CC2A2A2E" VerticalAlignment="Center" Text="{Binding Playtime, Converter={StaticResource PlayTimeToStringConverter}}"/>
+                                                    <TextBlock FontFamily="{DynamicResource SaviorFontFamily}" FontSize="17" Foreground="#CC2A2A2E" VerticalAlignment="Center" Text="{Binding Playtime, Converter={StaticResource PlayTimeToStringConverter}}"/>
                                                 </StackPanel>
                                             </Border>
                                             <Border BorderBrush="#73FFFFFF" BorderThickness="1" CornerRadius="15" Margin="0,0,12,12" Padding="16,6,16,8">
@@ -352,7 +352,7 @@
                                                 </Border.Style>
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="15" Foreground="#99FFFFFF" Margin="0,1,8,0" Text="&#xE787;" VerticalAlignment="Center"/>
-                                                    <TextBlock FontFamily="Lato" FontSize="17" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text="{Binding LastActivity, Converter={StaticResource DateTimeToLastPlayedConverter}}"/>
+                                                    <TextBlock FontFamily="{DynamicResource SaviorFontFamily}" FontSize="17" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text="{Binding LastActivity, Converter={StaticResource DateTimeToLastPlayedConverter}}"/>
                                                 </StackPanel>
                                             </Border>
                                             <Border BorderBrush="#73FFFFFF" BorderThickness="1" CornerRadius="15" Margin="0,0,12,12" Padding="16,6,16,8">
@@ -367,7 +367,7 @@
                                                 </Border.Style>
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="15" Foreground="#99FFFFFF" Margin="0,1,8,0" Text="&#xEDA2;" VerticalAlignment="Center"/>
-                                                    <TextBlock FontFamily="Lato" FontSize="17" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text="{Binding InstallSize, Converter={StaticResource NullableUlongBytesSizeToStringConverter}}"/>
+                                                    <TextBlock FontFamily="{DynamicResource SaviorFontFamily}" FontSize="17" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text="{Binding InstallSize, Converter={StaticResource NullableUlongBytesSizeToStringConverter}}"/>
                                                 </StackPanel>
                                             </Border>
                                             <!-- SuccessStory achievements, hidden without data -->
@@ -383,10 +383,10 @@
                                                     </Style>
                                                 </Border.Style>
                                                 <StackPanel Orientation="Horizontal">
-                                                    <TextBlock FontFamily="Lato" FontSize="17" Foreground="#99FFFFFF" Margin="0,0,7,0" VerticalAlignment="Center" Text="{DynamicResource LOCSaviorAchievements}"/>
-                                                    <TextBlock FontFamily="Lato" FontSize="17" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text="{PluginSettings Plugin=SuccessStory, Path=Unlocked, FallbackValue='-'}"/>
-                                                    <TextBlock FontFamily="Lato" FontSize="17" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text=" / "/>
-                                                    <TextBlock FontFamily="Lato" FontSize="17" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text="{PluginSettings Plugin=SuccessStory, Path=Total, FallbackValue='-'}"/>
+                                                    <TextBlock FontFamily="{DynamicResource SaviorFontFamily}" FontSize="17" Foreground="#99FFFFFF" Margin="0,0,7,0" VerticalAlignment="Center" Text="{DynamicResource LOCSaviorAchievements}"/>
+                                                    <TextBlock FontFamily="{DynamicResource SaviorFontFamily}" FontSize="17" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text="{PluginSettings Plugin=SuccessStory, Path=Unlocked, FallbackValue='-'}"/>
+                                                    <TextBlock FontFamily="{DynamicResource SaviorFontFamily}" FontSize="17" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text=" / "/>
+                                                    <TextBlock FontFamily="{DynamicResource SaviorFontFamily}" FontSize="17" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text="{PluginSettings Plugin=SuccessStory, Path=Total, FallbackValue='-'}"/>
                                                 </StackPanel>
                                             </Border>
                                         </WrapPanel>
@@ -406,20 +406,20 @@
                                             </StackPanel.Style>
                                             <Border BorderBrush="#73FFFFFF" BorderThickness="1" CornerRadius="15" Margin="0,0,12,12" Padding="16,6,16,8">
                                                 <StackPanel Orientation="Horizontal">
-                                                    <TextBlock FontFamily="Lato" FontSize="17" Foreground="#99FFFFFF" Margin="0,0,7,0" VerticalAlignment="Center" Text="{DynamicResource LOCHowLongToBeatMainStory}"/>
-                                                    <TextBlock FontFamily="Lato" FontSize="17" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text="{PluginSettings Plugin=HowLongToBeat, Path=MainStoryFormat}"/>
+                                                    <TextBlock FontFamily="{DynamicResource SaviorFontFamily}" FontSize="17" Foreground="#99FFFFFF" Margin="0,0,7,0" VerticalAlignment="Center" Text="{DynamicResource LOCHowLongToBeatMainStory}"/>
+                                                    <TextBlock FontFamily="{DynamicResource SaviorFontFamily}" FontSize="17" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text="{PluginSettings Plugin=HowLongToBeat, Path=MainStoryFormat}"/>
                                                 </StackPanel>
                                             </Border>
                                             <Border BorderBrush="#73FFFFFF" BorderThickness="1" CornerRadius="15" Margin="0,0,12,12" Padding="16,6,16,8">
                                                 <StackPanel Orientation="Horizontal">
-                                                    <TextBlock FontFamily="Lato" FontSize="17" Foreground="#99FFFFFF" Margin="0,0,7,0" VerticalAlignment="Center" Text="{DynamicResource LOCHowLongToBeatMainExtra}"/>
-                                                    <TextBlock FontFamily="Lato" FontSize="17" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text="{PluginSettings Plugin=HowLongToBeat, Path=MainExtraFormat}"/>
+                                                    <TextBlock FontFamily="{DynamicResource SaviorFontFamily}" FontSize="17" Foreground="#99FFFFFF" Margin="0,0,7,0" VerticalAlignment="Center" Text="{DynamicResource LOCHowLongToBeatMainExtra}"/>
+                                                    <TextBlock FontFamily="{DynamicResource SaviorFontFamily}" FontSize="17" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text="{PluginSettings Plugin=HowLongToBeat, Path=MainExtraFormat}"/>
                                                 </StackPanel>
                                             </Border>
                                             <Border BorderBrush="#73FFFFFF" BorderThickness="1" CornerRadius="15" Margin="0,0,0,12" Padding="16,6,16,8">
                                                 <StackPanel Orientation="Horizontal">
-                                                    <TextBlock FontFamily="Lato" FontSize="17" Foreground="#99FFFFFF" Margin="0,0,7,0" VerticalAlignment="Center" Text="{DynamicResource LOCHowLongToBeatCompletionist}"/>
-                                                    <TextBlock FontFamily="Lato" FontSize="17" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text="{PluginSettings Plugin=HowLongToBeat, Path=CompletionistFormat}"/>
+                                                    <TextBlock FontFamily="{DynamicResource SaviorFontFamily}" FontSize="17" Foreground="#99FFFFFF" Margin="0,0,7,0" VerticalAlignment="Center" Text="{DynamicResource LOCHowLongToBeatCompletionist}"/>
+                                                    <TextBlock FontFamily="{DynamicResource SaviorFontFamily}" FontSize="17" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text="{PluginSettings Plugin=HowLongToBeat, Path=CompletionistFormat}"/>
                                                 </StackPanel>
                                             </Border>
                                         </StackPanel>
@@ -475,7 +475,7 @@
                                         <Grid HorizontalAlignment="Left" Margin="0" VerticalAlignment="Center" Width="900">
                                             <ScrollViewerEx Focusable="False" Height="365" ScrollViewer.VerticalScrollBarVisibility="Hidden" x:Name="PART_ScrollHtmlDescription">
                                                 <!-- Playnite makes the text focusable when it is not empty. This keeps the arrow keys out of it. -->
-                                                <HtmlTextView FocusVisualStyle="{x:Null}" HtmlFontFamily="Lato" KeyboardNavigation.DirectionalNavigation="None" KeyboardNavigation.TabNavigation="None" Margin="0,15,0,60" HtmlFontSize="18" HtmlForeground="{DynamicResource TextColor}" LinkForeground="{DynamicResource GlyphColor}" x:Name="PART_HtmlDescription"/>
+                                                <HtmlTextView FocusVisualStyle="{x:Null}" HtmlFontFamily="{DynamicResource SaviorFontFamily}" KeyboardNavigation.DirectionalNavigation="None" KeyboardNavigation.TabNavigation="None" Margin="0,15,0,60" HtmlFontSize="18" HtmlForeground="{DynamicResource TextColor}" LinkForeground="{DynamicResource GlyphColor}" x:Name="PART_HtmlDescription"/>
                                             </ScrollViewerEx>
                                             <!-- Short fades at the top (15 px) and bottom (60 px), with the same margins on the text. -->
                                             <Grid.OpacityMask>
@@ -631,7 +631,7 @@
                             </StackPanel>
                         </StackPanel>
                         <!-- Triggers -->
-                        <TextBlock FontFamily="Lato" FontSize="26" Foreground="#00000000" HorizontalAlignment="Right" Margin="0,0,42,0" Text="{Binding Game.Id, NotifyOnTargetUpdated=True}" VerticalAlignment="Bottom" x:Name="GDLogoTrigger">
+                        <TextBlock FontFamily="{DynamicResource SaviorFontFamily}" FontSize="26" Foreground="#00000000" HorizontalAlignment="Right" Margin="0,0,42,0" Text="{Binding Game.Id, NotifyOnTargetUpdated=True}" VerticalAlignment="Bottom" x:Name="GDLogoTrigger">
                             <TextBlock.Triggers>
                                 <EventTrigger RoutedEvent="Binding.TargetUpdated">
                                     <BeginStoryboard>
@@ -648,7 +648,7 @@
                                 </Style>
                             </TextBlock.Style>
                         </TextBlock>
-                        <TextBlock FontFamily="Lato" FontSize="26" Foreground="#00000000" HorizontalAlignment="Right" Margin="0,0,42,0" Text="{Binding Game.Id, NotifyOnTargetUpdated=True}" VerticalAlignment="Bottom" x:Name="GDId">
+                        <TextBlock FontFamily="{DynamicResource SaviorFontFamily}" FontSize="26" Foreground="#00000000" HorizontalAlignment="Right" Margin="0,0,42,0" Text="{Binding Game.Id, NotifyOnTargetUpdated=True}" VerticalAlignment="Bottom" x:Name="GDId">
                             <TextBlock.Triggers>
                                 <EventTrigger RoutedEvent="Binding.TargetUpdated">
                                     <BeginStoryboard>
