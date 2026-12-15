@@ -221,7 +221,7 @@
                                             </Style>
                                         </StackPanel.Style>
                                         <!-- Series, as an overline above the other information: the first series only. Hidden when the game has none. -->
-                                        <StackPanel Margin="0,10,0,8" Orientation="Horizontal">
+                                        <StackPanel Margin="0,10,0,12" Orientation="Horizontal">
                                             <StackPanel.Style>
                                                 <Style>
                                                     <Style.Triggers>
@@ -236,7 +236,7 @@
                                             </StackPanel.Style>
                                             <TextBlock FontFamily="Lato" FontSize="14" Foreground="#99FFFFFF" Text="{Binding Text, ElementName=GDSeriesLabelSource, Converter={pcon:StringToUpperCaseConverter}}" VerticalAlignment="Center"/>
                                             <TextBlock Text="{DynamicResource LOCSeriesLabel}" Visibility="Collapsed" x:Name="GDSeriesLabelSource"/>
-                                                                                        <TextBlock FontFamily="Lato" FontSize="14" FontWeight="SemiBold" Foreground="#D9FFFFFF" Margin="8,0,0,0" Text="{Binding Text, ElementName=GDSeriesText, Converter={pcon:StringToUpperCaseConverter}}" VerticalAlignment="Center"/>
+                                                                                        <TextBlock FontFamily="Lato" FontSize="14" FontWeight="SemiBold" Foreground="#D9FFFFFF" Margin="4,0,0,0" Text="{Binding Text, ElementName=GDSeriesText, Converter={pcon:StringToUpperCaseConverter}}" VerticalAlignment="Center"/>
                                             <TextBlock Text="{Binding Series[0].Name}" Visibility="Collapsed" x:Name="GDSeriesText"/>
                                         </StackPanel>
                                         <!-- Variant B: one chip style for every piece of information. Label in grey, value in white. -->
@@ -261,13 +261,13 @@
                                             </StackPanel>
                                         </StackPanel>
                                         <!-- Year, critic score, genres, status (primary chip: pale white fill, dark text), favorite -->
-                                        <WrapPanel Margin="0,8,0,0" MaxWidth="900" Orientation="Horizontal">
-                                            <Border BorderBrush="#73FFFFFF" BorderThickness="1" CornerRadius="15" Margin="0,0,8,6" Padding="12,2,12,4">
+                                        <WrapPanel Margin="0,16,0,0" MaxWidth="900" Orientation="Horizontal">
+                                            <Border BorderBrush="#73FFFFFF" BorderThickness="1" CornerRadius="15" Margin="0,0,12,12" Padding="16,6,16,8">
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock FontFamily="Lato" FontSize="17" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text="{Binding ReleaseYear}"/>
                                                 </StackPanel>
                                             </Border>
-                                            <Border BorderBrush="#73FFFFFF" BorderThickness="1" CornerRadius="15" Margin="0,0,8,6" Padding="12,2,12,4">
+                                            <Border BorderBrush="#73FFFFFF" BorderThickness="1" CornerRadius="15" Margin="0,0,12,12" Padding="16,6,16,8">
                                                 <Border.Style>
                                                     <Style>
                                                         <Style.Triggers>
@@ -290,7 +290,7 @@
                                                 </ItemsControl.ItemsPanel>
                                                 <ItemsControl.ItemTemplate>
                                                     <DataTemplate>
-                                                        <Border BorderBrush="#73FFFFFF" BorderThickness="1" CornerRadius="15" Margin="0,0,8,6" Padding="12,2,12,4">
+                                                        <Border BorderBrush="#73FFFFFF" BorderThickness="1" CornerRadius="15" Margin="0,0,12,12" Padding="16,6,16,8">
                                                             <TextBlock FontFamily="Lato" FontSize="17" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text="{Binding}" x:Name="GDGenreText"/>
                                                         </Border>
                                                         <DataTemplate.Triggers>
@@ -301,7 +301,7 @@
                                                     </DataTemplate>
                                                 </ItemsControl.ItemTemplate>
                                             </ItemsControl>
-                                            <Border Background="#E0FFFFFF" BorderBrush="Transparent" BorderThickness="1" CornerRadius="15" Margin="0,0,8,6" Padding="12,2,12,4">
+                                            <Border Background="#A6FFFFFF" BorderBrush="Transparent" BorderThickness="1" CornerRadius="15" Margin="0,0,12,12" Padding="16,6,16,8">
                                                 <Border.Style>
                                                     <Style>
                                                         <Style.Triggers>
@@ -316,7 +316,7 @@
                                                     <TextBlock FontFamily="Lato" FontSize="17" Foreground="#CC2A2A2E" VerticalAlignment="Center" Text="{Binding CompletionStatus.Name}"/>
                                                 </StackPanel>
                                             </Border>
-                                            <Border BorderBrush="#73FFFFFF" BorderThickness="1" CornerRadius="15" Margin="0,0,8,6" Padding="12,2,12,4">
+                                            <Border BorderBrush="#73FFFFFF" BorderThickness="1" CornerRadius="15" Margin="0,0,12,12" Padding="16,6,16,8">
                                                 <Border.Style>
                                                     <Style>
                                                         <Setter Property="FrameworkElement.Visibility" Value="Collapsed"/>
@@ -334,13 +334,13 @@
                                         </WrapPanel>
                                         <!-- Play time (primary chip), last played, install size, achievements. Icons from Segoe MDL2 Assets: clock, calendar, hard drive. -->
                                         <WrapPanel Margin="0" MaxWidth="900" Orientation="Horizontal">
-                                            <Border Background="#E0FFFFFF" BorderBrush="Transparent" BorderThickness="1" CornerRadius="15" Margin="0,0,8,6" Padding="12,2,12,4">
+                                            <Border Background="#A6FFFFFF" BorderBrush="Transparent" BorderThickness="1" CornerRadius="15" Margin="0,0,12,12" Padding="16,6,16,8">
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="15" Foreground="#CC2A2A2E" Margin="0,1,8,0" Text="&#xE823;" VerticalAlignment="Center"/>
                                                     <TextBlock FontFamily="Lato" FontSize="17" Foreground="#CC2A2A2E" VerticalAlignment="Center" Text="{Binding Playtime, Converter={StaticResource PlayTimeToStringConverter}}"/>
                                                 </StackPanel>
                                             </Border>
-                                            <Border BorderBrush="#73FFFFFF" BorderThickness="1" CornerRadius="15" Margin="0,0,8,6" Padding="12,2,12,4">
+                                            <Border BorderBrush="#73FFFFFF" BorderThickness="1" CornerRadius="15" Margin="0,0,12,12" Padding="16,6,16,8">
                                                 <Border.Style>
                                                     <Style>
                                                         <Style.Triggers>
@@ -355,7 +355,7 @@
                                                     <TextBlock FontFamily="Lato" FontSize="17" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text="{Binding LastActivity, Converter={StaticResource DateTimeToLastPlayedConverter}}"/>
                                                 </StackPanel>
                                             </Border>
-                                            <Border BorderBrush="#73FFFFFF" BorderThickness="1" CornerRadius="15" Margin="0,0,8,6" Padding="12,2,12,4">
+                                            <Border BorderBrush="#73FFFFFF" BorderThickness="1" CornerRadius="15" Margin="0,0,12,12" Padding="16,6,16,8">
                                                 <Border.Style>
                                                     <Style>
                                                         <Style.Triggers>
@@ -371,7 +371,7 @@
                                                 </StackPanel>
                                             </Border>
                                             <!-- SuccessStory achievements, hidden without data -->
-                                            <Border BorderBrush="#73FFFFFF" BorderThickness="1" CornerRadius="15" Margin="0,0,8,6" Padding="12,2,12,4" Tag="{PluginSettings Plugin=SuccessStory, Path=HasData}">
+                                            <Border BorderBrush="#73FFFFFF" BorderThickness="1" CornerRadius="15" Margin="0,0,12,12" Padding="16,6,16,8" Tag="{PluginSettings Plugin=SuccessStory, Path=HasData}">
                                                 <Border.Style>
                                                     <Style TargetType="Border">
                                                         <Setter Property="Visibility" Value="Collapsed"/>
@@ -391,7 +391,7 @@
                                             </Border>
                                         </WrapPanel>
                                         <!-- HowLongToBeat times, then the progress line under them. Hidden without HowLongToBeat data. -->
-                                        <StackPanel HorizontalAlignment="Left" Margin="0,24,0,0" Orientation="Horizontal" Tag="{PluginSettings Plugin=HowLongToBeat, Path=HasData}" x:Name="GDHltbTimes">
+                                        <StackPanel HorizontalAlignment="Left" Margin="0,22,0,0" Orientation="Horizontal" Tag="{PluginSettings Plugin=HowLongToBeat, Path=HasData}" x:Name="GDHltbTimes">
                                             <StackPanel.Style>
                                                 <Style>
                                                     <Style.Triggers>
@@ -404,26 +404,26 @@
                                                     </Style.Triggers>
                                                 </Style>
                                             </StackPanel.Style>
-                                            <Border BorderBrush="#73FFFFFF" BorderThickness="1" CornerRadius="15" Margin="0,0,8,6" Padding="12,2,12,4">
+                                            <Border BorderBrush="#73FFFFFF" BorderThickness="1" CornerRadius="15" Margin="0,0,12,12" Padding="16,6,16,8">
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock FontFamily="Lato" FontSize="17" Foreground="#99FFFFFF" Margin="0,0,7,0" VerticalAlignment="Center" Text="{DynamicResource LOCHowLongToBeatMainStory}"/>
                                                     <TextBlock FontFamily="Lato" FontSize="17" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text="{PluginSettings Plugin=HowLongToBeat, Path=MainStoryFormat}"/>
                                                 </StackPanel>
                                             </Border>
-                                            <Border BorderBrush="#73FFFFFF" BorderThickness="1" CornerRadius="15" Margin="0,0,8,6" Padding="12,2,12,4">
+                                            <Border BorderBrush="#73FFFFFF" BorderThickness="1" CornerRadius="15" Margin="0,0,12,12" Padding="16,6,16,8">
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock FontFamily="Lato" FontSize="17" Foreground="#99FFFFFF" Margin="0,0,7,0" VerticalAlignment="Center" Text="{DynamicResource LOCHowLongToBeatMainExtra}"/>
                                                     <TextBlock FontFamily="Lato" FontSize="17" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text="{PluginSettings Plugin=HowLongToBeat, Path=MainExtraFormat}"/>
                                                 </StackPanel>
                                             </Border>
-                                            <Border BorderBrush="#73FFFFFF" BorderThickness="1" CornerRadius="15" Margin="0,0,0,6" Padding="12,2,12,4">
+                                            <Border BorderBrush="#73FFFFFF" BorderThickness="1" CornerRadius="15" Margin="0,0,0,12" Padding="16,6,16,8">
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock FontFamily="Lato" FontSize="17" Foreground="#99FFFFFF" Margin="0,0,7,0" VerticalAlignment="Center" Text="{DynamicResource LOCHowLongToBeatCompletionist}"/>
                                                     <TextBlock FontFamily="Lato" FontSize="17" Foreground="#E6FFFFFF" VerticalAlignment="Center" Text="{PluginSettings Plugin=HowLongToBeat, Path=CompletionistFormat}"/>
                                                 </StackPanel>
                                             </Border>
                                         </StackPanel>
-                                        <Grid Height="8" HorizontalAlignment="Left" Margin="0,4,0,0" Tag="{PluginSettings Plugin=HowLongToBeat, Path=HasData}" Width="{Binding ElementName=GDHltbTimes, Path=ActualWidth}">
+                                        <Grid Height="8" HorizontalAlignment="Left" Margin="0,0,0,0" Tag="{PluginSettings Plugin=HowLongToBeat, Path=HasData}" Width="{Binding ElementName=GDHltbTimes, Path=ActualWidth}">
                                             <Grid.Style>
                                                 <Style>
                                                     <Style.Triggers>
