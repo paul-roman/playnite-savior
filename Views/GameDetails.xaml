@@ -301,7 +301,7 @@
                                                     </DataTemplate>
                                                 </ItemsControl.ItemTemplate>
                                             </ItemsControl>
-                                            <Border Background="#A6FFFFFF" BorderBrush="Transparent" BorderThickness="1" CornerRadius="15" Margin="0,0,12,12" Padding="16,6,16,8">
+                                            <Border Background="#C7FFFFFF" BorderBrush="Transparent" BorderThickness="1" CornerRadius="15" Margin="0,0,12,12" Padding="16,6,16,8">
                                                 <Border.Style>
                                                     <Style>
                                                         <Style.Triggers>
@@ -334,7 +334,7 @@
                                         </WrapPanel>
                                         <!-- Play time (primary chip), last played, install size, achievements. Icons from Segoe MDL2 Assets: clock, calendar, hard drive. -->
                                         <WrapPanel Margin="0" MaxWidth="900" Orientation="Horizontal">
-                                            <Border Background="#A6FFFFFF" BorderBrush="Transparent" BorderThickness="1" CornerRadius="15" Margin="0,0,12,12" Padding="16,6,16,8">
+                                            <Border Background="#C7FFFFFF" BorderBrush="Transparent" BorderThickness="1" CornerRadius="15" Margin="0,0,12,12" Padding="16,6,16,8">
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="15" Foreground="#CC2A2A2E" Margin="0,1,8,0" Text="&#xE823;" VerticalAlignment="Center"/>
                                                     <TextBlock FontFamily="Lato" FontSize="17" Foreground="#CC2A2A2E" VerticalAlignment="Center" Text="{Binding Playtime, Converter={StaticResource PlayTimeToStringConverter}}"/>
@@ -423,7 +423,7 @@
                                                 </StackPanel>
                                             </Border>
                                         </StackPanel>
-                                        <Grid Height="8" HorizontalAlignment="Left" Margin="0,0,0,0" Tag="{PluginSettings Plugin=HowLongToBeat, Path=HasData}" Width="{Binding ElementName=GDHltbTimes, Path=ActualWidth}">
+                                        <Grid Height="8" HorizontalAlignment="Left" Margin="0,8,0,0" Tag="{PluginSettings Plugin=HowLongToBeat, Path=HasData}" Width="{Binding ElementName=GDHltbTimes, Path=ActualWidth}">
                                             <Grid.Style>
                                                 <Style>
                                                     <Style.Triggers>
